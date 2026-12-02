@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumière Atelier | Modern Hair, Skin & Botanical Sanctuary</title>
+  
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Configuration with Dynamic Theme Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            skin: {
+              base: 'var(--bg-base)',
+              surface: 'var(--bg-surface)',
+              elevated: 'var(--bg-elevated)',
+              main: 'var(--text-main)',
+              muted: 'var(--text-muted)',
+              accent: 'var(--accent-primary)',
+              accentText: 'var(--accent-text)',
+              gold: 'var(--accent-secondary)',
+              line: 'var(--border-line)',
+            }
+          },
+          boxShadow: {
+            'soft': '0 20px 50px -12px rgba(28, 25, 23, 0.08)',
+            'glow': '0 10px 30px -5px var(--accent-glow)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Minimal Essential Utility Styles for CSS Variables & Keyframes -->
+  <style>
+    :root {
+      /* Default Palette: Alabaster & Botanical Sage */
+      --bg-base: #FAF8F5;
+      --bg-surface: #F2ECE4;
+      --bg-elevated: #FFFFFF;
+      --text-main: #1F1C19;
+      --text-muted: #686059;
+      --accent-primary: #5D7061;
+      --accent-text: #FFFFFF;
+      --accent-secondary: #C29666;
+      --accent-glow: rgba(93, 112, 97, 0.25);
+      --border-line: rgba(31, 28, 25, 0.10);
+    }
+
+    [data-theme="rose"] {
+      /* Palette 2: Blush Silk & Terracotta Clay */
+      --bg-base: #FCF8F7;
+      --bg-surface: #F5EAE6;
+      --bg-elevated: #FFFFFF;
+      --text-main: #261C1A;
+      --text-muted: #73605C;
+      --accent-primary: #A86458;
+      --accent-text: #FFFFFF;
+      --accent-secondary: #D4A373;
+      --accent-glow: rgba(168, 100, 88, 0.25);
+      --border-line: rgba(38, 28, 26, 0.10);
+    }
+
+    [data-theme="noir"] {
+      /* Palette 3: Velvet Obsidian & Champagne Gold */
+      --bg-base: #141312;
+      --bg-surface: #1E1C1A;
+      --bg-elevated: #262320;
+      --text-main: #F5F1EB;
+      --text-muted: #A8A096;
+      --accent-primary: #C8A276;
+      --accent-text: #141312;
+      --accent-secondary: #8C9E8E;
+      --accent-glow: rgba(200, 162, 118, 0.25);
+      --border-line: rgba(245, 241, 235, 0.12);
+    }
+
+    body {
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes slowFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: slowFloat 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-skin-base text-skin-main font-sans antialiased selection:bg-skin-accent selection:text-skin-accentText overflow-x-hidden">
+
+  <!-- ==================== TOAST NOTIFICATION (No Alert() Used) ==================== -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-24 right-4 sm:right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-xs sm:max-w-sm">
+    <div class="bg-skin-elevated border border-skin-line shadow-soft rounded-2xl px-4 py-3 flex items-center gap-3">
+      <span class="w-8 h-8 rounded-full bg-skin-accent text-skin-accentText flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </span>
+      <p id="toast-message" class="text-sm font-medium text-skin-main">Action completed.</p>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING AGENCY DEMO PALETTE SWITCHER ==================== -->
+  <div class="fixed bottom-4 left-4 z-40 bg-skin-elevated/90 backdrop-blur-md border border-skin-line shadow-soft rounded-full px-3.5 py-2 flex items-center gap-2.5">
+    <span class="text-[11px] font-semibold uppercase tracking-wider text-skin-muted hidden sm:inline">Studio Mood:</span>
+    <button onclick="setTheme('default')" title="Botanical Sage & Alabaster" aria-label="Botanical Sage Theme" class="w-6 h-6 rounded-full bg-[#5D7061] ring-2 ring-offset-2 ring-transparent focus:outline-none transition-transform hover:scale-110 theme-dot" data-theme-btn="default"></button>
+    <button onclick="setTheme('rose')" title="Blush Silk & Terracotta" aria-label="Blush Silk Theme" class="w-6 h-6 rounded-full bg-[#A86458] ring-2 ring-offset-2 ring-transparent focus:outline-none transition-transform hover:scale-110 theme-dot" data-theme-btn="rose"></button>
+    <button onclick="setTheme('noir')" title="Velvet Noir & Champagne" aria-label="Velvet Noir Theme" class="w-6 h-6 rounded-full bg-[#1F1C19] border border-[#C8A276] ring-2 ring-offset-2 ring-transparent focus:outline-none transition-transform hover:scale-110 theme-dot" data-theme-btn="noir"></button>
+  </div>
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-40 bg-skin-base/85 backdrop-blur-lg border-b border-skin-line transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-2xl bg-skin-accent text-skin-accentText flex items-center justify-center font-serif text-xl font-semibold tracking-wider shadow-sm transition-transform duration-300 group-hover:rotate-3">
+            L
+          </div>
+          <div>
+            <span class="font-serif text-2xl font-semibold tracking-tight block leading-none">Lumière</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-skin-muted block mt-1">Hair &amp; Botanical Spa</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-skin-muted">
+          <a href="#philosophy" class="hover:text-skin-main transition-colors py-2">Philosophy</a>
+          <a href="#services" class="hover:text-skin-main transition-colors py-2">Service Menu</a>
+          <a href="#transformations" class="hover:text-skin-main transition-colors py-2">Results</a>
+          <a href="#ritual-finder" class="hover:text-skin-main transition-colors py-2">Ritual Quiz</a>
+          <a href="#artisans" class="hover:text-skin-main transition-colors py-2">Artisans</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="#booking" class="px-5 py-2.5 rounded-full bg-skin-accent text-skin-accentText text-sm font-medium shadow-glow hover:opacity-95 transition-all duration-200 active:scale-95">
+            Reserve a Chair
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-3 rounded-xl text-skin-main hover:bg-skin-surface transition-colors">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-skin-elevated border-b border-skin-line px-4 pt-3 pb-6 space-y-2 shadow-soft">
+      <a href="#philosophy" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-skin-surface transition-colors">Our Philosophy</a>
+      <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-skin-surface transition-colors">Interactive Service Menu</a>
+      <a href="#transformations" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-skin-surface transition-colors">Before &amp; After Studio</a>
+      <a href="#ritual-finder" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-skin-surface transition-colors">Find Your Ritual</a>
+      <a href="#artisans" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-skin-surface transition-colors">Meet Our Artisans</a>
+      <div class="pt-2">
+        <a href="#booking" class="mobile-link block w-full text-center px-5 py-3.5 rounded-full bg-skin-accent text-skin-accentText font-medium shadow-glow">
+          Book Your Appointment
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+      <!-- Subtle Ambient Decorative Blur -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-skin-accent/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/2 -left-32 w-80 h-80 rounded-full bg-skin-gold/10 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Hero Left Column -->
+          <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-skin-surface border border-skin-line text-xs font-semibold uppercase tracking-[0.18em] text-skin-muted">
+              <span class="w-2 h-2 rounded-full bg-skin-accent animate-pulse"></span>
+              Conscious Beauty &amp; Slow Luxury
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[66px] font-medium leading-[1.08] tracking-tight">
+              Where Intentional Craft Meets <span class="italic font-normal text-skin-accent">Effortless Radiance.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-skin-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              Step away from the rush into a sunlit sanctuary built around unhurried care. From dimensional lived-in color to botanical skin rituals, our specialists tailor every detail to your natural rhythm.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-full bg-skin-accent text-skin-accentText font-medium text-sm sm:text-base shadow-glow hover:opacity-95 transition-all duration-200 flex items-center justify-center gap-2">
+                <span>Reserve Your Experience</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+              <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-full bg-skin-elevated border border-skin-line text-skin-main font-medium text-sm sm:text-base hover:bg-skin-surface transition-colors flex items-center justify-center gap-2">
+                <span>Explore Menu &amp; Estimator</span>
+              </a>
+            </div>
+
+            <!-- Trust Metrics Strip -->
+            <div class="pt-6 border-t border-skin-line grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold">4.98<span class="text-skin-gold text-xl">★</span></p>
+                <p class="text-xs text-skin-muted mt-0.5">640+ Guest Reviews</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold">100%</p>
+                <p class="text-xs text-skin-muted mt-0.5">Botanical &amp; Cruelty-Free</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold">15 min</p>
+                <p class="text-xs text-skin-muted mt-0.5">Complimentary Consults</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual Frame -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <!-- Main Arched Image Container -->
+              <div class="rounded-t-[140px] rounded-b-[32px] overflow-hidden border border-skin-line shadow-soft bg-skin-surface aspect-[4/5]">
+                <img 
+                  src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=85" 
+                  alt="Sunlit modern salon styling sanctuary with soft neutral tones"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x1000/F2ECE4/1F1C19?text=Lumiere+Atelier+Sanctuary';"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                />
+              </div>
+
+              <!-- Floating Live Availability Card -->
+              <div class="animate-float absolute -bottom-5 -left-2 sm:-left-6 bg-skin-elevated/95 backdrop-blur-md border border-skin-line rounded-2xl p-4 shadow-soft max-w-[250px]">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-skin-surface flex items-center justify-center text-skin-accent shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </div>
+                  <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-skin-accent block">Open Chair Alert</span>
+                    <p class="text-xs font-medium text-skin-main mt-0.5">Today at 2:30 PM &bull; Glow Ritual</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Top Right Badge -->
+              <div class="hidden sm:flex absolute top-8 -right-4 bg-skin-elevated/95 backdrop-blur-md border border-skin-line rounded-2xl px-4 py-2.5 shadow-soft items-center gap-2">
+                <span class="text-skin-gold text-base">✦</span>
+                <span class="text-xs font-medium">Complimentary Herbal Tea Bar</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PHILOSOPHY / THREE PILLARS ==================== -->
+    <section id="philosophy" class="py-20 bg-skin-surface/70 border-y border-skin-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14 reveal-up">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-skin-accent">The Atelier Standard</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mt-2">Thoughtful Care, Zero Rushed Appointments.</h2>
+          <p class="text-skin-muted mt-4 text-sm sm:text-base leading-relaxed">
+            Every visit begins with listening. We blend clean, high-performance formulations with sensory calm so you leave feeling restored inside and out.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Pillar 1 -->
+          <div class="reveal-up bg-skin-elevated border border-skin-line rounded-3xl p-8 shadow-soft hover:-translate-y-1 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-skin-surface text-skin-accent flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold mb-3">Bespoke Mapping</h3>
+            <p class="text-sm text-skin-muted leading-relaxed">
+              No cookie-cutter formulas. We analyze face geometry, hair movement, skin barrier health, and your morning routine before touching a single shear or serum.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="reveal-up bg-skin-elevated border border-skin-line rounded-3xl p-8 shadow-soft hover:-translate-y-1 transition-transform duration-300" style="transition-delay: 100ms;">
+            <div class="w-12 h-12 rounded-2xl bg-skin-surface text-skin-accent flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold mb-3">Botanical Purity</h3>
+            <p class="text-sm text-skin-muted leading-relaxed">
+              Our shelves are curated with low-tox, ammonia-free pigments and cold-pressed botanical actives that protect scalp microbiome and luminosity long after you leave.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="reveal-up bg-skin-elevated border border-skin-line rounded-3xl p-8 shadow-soft hover:-translate-y-1 transition-transform duration-300" style="transition-delay: 200ms;">
+            <div class="w-12 h-12 rounded-2xl bg-skin-surface text-skin-accent flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold mb-3">Sensory Sanctuary</h3>
+            <p class="text-sm text-skin-muted leading-relaxed">
+              Enjoy warm eucalyptus towel wraps, curated ambient soundscapes, complimentary organic infusions, and transparent upfront pricing with zero hidden add-ons.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE SERVICE MENU & LIVE SESSION ESTIMATOR ==================== -->
+    <section id="services" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-skin-accent">Transparent Pricing &amp; Menu</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mt-2">Curated Services &amp; Rituals</h2>
+          </div>
+          <p class="text-sm text-skin-muted max-w-md">
+            Tap <strong class="text-skin-main font-semibold">+ Add to Estimate</strong> on any treatment to calculate your custom visit duration and send it straight to the booking form.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2.5 mb-10" id="service-tabs">
+          <button onclick="filterServices('all')" data-cat="all" class="service-tab px-5 py-2.5 rounded-full text-sm font-medium bg-skin-accent text-skin-accentText shadow-sm transition-all">
+            All Rituals
+          </button>
+          <button onclick="filterServices('hair')" data-cat="hair" class="service-tab px-5 py-2.5 rounded-full text-sm font-medium bg-skin-surface text-skin-muted hover:text-skin-main transition-all">
+            Hair Artistry &amp; Color
+          </button>
+          <button onclick="filterServices('skin')" data-cat="skin" class="service-tab px-5 py-2.5 rounded-full text-sm font-medium bg-skin-surface text-skin-muted hover:text-skin-main transition-all">
+            Botanical Facials
+          </button>
+          <button onclick="filterServices('wellness')" data-cat="wellness" class="service-tab px-5 py-2.5 rounded-full text-sm font-medium bg-skin-surface text-skin-muted hover:text-skin-main transition-all">
+            Nails &amp; Scalp Spa
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Service Items List (Left 8 Columns) -->
+          <div id="services-grid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Dynamically populated via JS for clean interactivity -->
+          </div>
+
+          <!-- Interactive Live Session Estimator Box (Right 4 Columns) -->
+          <div class="lg:col-span-4 lg:sticky lg:top-28 bg-skin-elevated border border-skin-line rounded-3xl p-6 sm:p-7 shadow-soft">
+            <div class="flex items-center justify-between pb-4 border-b border-skin-line">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-skin-accent">Interactive Planner</span>
+                <h3 class="font-serif text-2xl font-semibold">Your Custom Visit</h3>
+              </div>
+              <span id="estimator-count" class="w-8 h-8 rounded-full bg-skin-surface text-skin-main text-xs font-bold flex items-center justify-center">0</span>
+            </div>
+
+            <!-- Selected Services List -->
+            <div id="estimator-list" class="py-5 space-y-3 min-h-[140px] flex flex-col justify-center">
+              <p class="text-sm text-skin-muted text-center italic">
+                Select one or more rituals from the menu to preview your estimated time and investment.
+              </p>
+            </div>
+
+            <!-- Totals -->
+            <div class="pt-4 border-t border-skin-line space-y-2.5">
+              <div class="flex justify-between text-sm text-skin-muted">
+                <span>Estimated Duration</span>
+                <span id="estimator-duration" class="font-medium text-skin-main">0 mins</span>
+              </div>
+              <div class="flex justify-between items-baseline">
+                <span class="text-sm font-medium">Estimated Total</span>
+                <span id="estimator-total" class="font-serif text-3xl font-semibold text-skin-main">$0</span>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-2.5">
+              <button onclick="transferEstimateToBooking()" class="w-full py-3.5 px-5 rounded-full bg-skin-accent text-skin-accentText font-medium text-sm shadow-glow hover:opacity-95 transition-all active:scale-98">
+                Book Selected Rituals &rarr;
+              </button>
+              <button id="clear-estimate-btn" onclick="clearEstimate()" class="hidden w-full py-2 text-xs text-skin-muted hover:text-skin-main transition-colors">
+                Clear Selection
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE BEFORE & AFTER TRANSFORMATION SLIDER ==================== -->
+    <section id="transformations" class="py-20 bg-skin-surface/70 border-y border-skin-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Description & Case Selector -->
+          <div class="lg:col-span-5 space-y-6 reveal-up">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-skin-accent">Real Studio Transformations</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium leading-tight">
+              Drag to Reveal the Luminosity Difference.
+            </h2>
+            <p class="text-sm sm:text-base text-skin-muted leading-relaxed">
+              Slide across the portrait to compare pre-treatment dryness and brassiness against our signature multi-tonal gloss and silk hydration finish.
+            </p>
+
+            <!-- Case Study Switcher -->
+            <div class="space-y-3 pt-2">
+              <button onclick="switchTransformation(0)" id="case-btn-0" class="w-full text-left p-4 rounded-2xl bg-skin-elevated border-2 border-skin-accent shadow-sm transition-all">
+                <div class="flex justify-between items-center">
+                  <span class="font-serif text-xl font-semibold">Sunlit Dimensional Melt &amp; Silk Gloss</span>
+                  <span class="text-xs px-2.5 py-1 rounded-full bg-skin-surface font-medium">3.5 hrs</span>
+                </div>
+                <p class="text-xs text-skin-muted mt-1">Neutralized brassy mid-lengths with hand-painted ribbons and botanical bond repair.</p>
+              </button>
+
+              <button onclick="switchTransformation(1)" id="case-btn-1" class="w-full text-left p-4 rounded-2xl bg-skin-elevated/60 border border-skin-line hover:bg-skin-elevated transition-all">
+                <div class="flex justify-between items-center">
+                  <span class="font-serif text-xl font-semibold">Glass-Skin Cellular Radiance Facial</span>
+                  <span class="text-xs px-2.5 py-1 rounded-full bg-skin-surface font-medium">75 min</span>
+                </div>
+                <p class="text-xs text-skin-muted mt-1">Lymphatic sculpting, enzymatic resurfacing, and barrier lipid infusion for dewy calm.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Drag Comparison Viewport -->
+          <div class="lg:col-span-7 reveal-up">
+            <div id="ba-container" class="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-3xl overflow-hidden border border-skin-line shadow-soft select-none cursor-ew-resize bg-skin-elevated">
+              
+              <!-- AFTER Image (Full Background) -->
+              <img 
+                id="ba-after-img"
+                src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=85" 
+                alt="After salon hair gloss transformation"
+                onerror="this.onerror=null;this.src='https://placehold.co/1000x750/5D7061/FFFFFF?text=After+Luminosity+Finish';"
+                class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+              />
+              <span class="absolute top-4 right-4 z-10 px-3.5 py-1.5 rounded-full bg-skin-elevated/90 backdrop-blur-md text-xs font-semibold tracking-wide shadow-sm">
+                AFTER RITUAL
+              </span>
+
+              <!-- BEFORE Image (Clipped Overlay) -->
+              <div id="ba-before-wrapper" class="absolute inset-0 overflow-hidden pointer-events-none" style="width: 50%;">
+                <img 
+                  id="ba-before-img"
+                  src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=85" 
+                  alt="Before salon treatment"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1000x750/D6CEC4/1F1C19?text=Before+Treatment';"
+                  class="w-full h-full object-cover object-center filter saturate-50 contrast-90 sepia-[0.28] brightness-95"
+                />
+                <span class="absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-full bg-skin-main/85 text-skin-base backdrop-blur-md text-xs font-semibold tracking-wide">
+                  BEFORE
+                </span>
+              </div>
+
+              <!-- Vertical Divider Line & Drag Handle -->
+              <div id="ba-handle" class="absolute top-0 bottom-0 z-20 w-0.5 bg-white shadow-lg pointer-events-none" style="left: 50%;">
+                <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-skin-elevated text-skin-main border border-skin-line shadow-soft flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+                  </svg>
+                </div>
+              </div>
+
+            </div>
+            <p class="text-center text-xs text-skin-muted mt-3">Tip: Click and drag (or swipe on mobile) across the frame to compare.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE "FIND YOUR RITUAL" MICRO-QUIZ ==================== -->
+    <section id="ritual-finder" class="py-20 lg:py-28">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-skin-elevated border border-skin-line rounded-[32px] p-6 sm:p-10 lg:p-12 shadow-soft reveal-up">
+          
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-skin-accent">Personalized Matchmaker</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium mt-2">Not Sure What to Book?</h2>
+            <p class="text-sm text-skin-muted mt-2">Answer two quick questions for an instant specialist recommendation.</p>
+          </div>
+
+          <!-- Quiz Interactive Container -->
+          <div id="quiz-box" class="space-y-8">
+            <!-- Question 1 -->
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-skin-muted mb-3">1. What is your primary focus today?</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button onclick="selectQuizOption('focus', 'hair')" data-quiz-focus="hair" class="quiz-focus-btn p-4 rounded-2xl border border-skin-line bg-skin-base hover:border-skin-accent text-left transition-all">
+                  <span class="block font-serif text-xl font-semibold">Hair Refresh</span>
+                  <span class="text-xs text-skin-muted">Cut, shine, or dimensional color</span>
+                </button>
+                <button onclick="selectQuizOption('focus', 'skin')" data-quiz-focus="skin" class="quiz-focus-btn p-4 rounded-2xl border border-skin-line bg-skin-base hover:border-skin-accent text-left transition-all">
+                  <span class="block font-serif text-xl font-semibold">Skin Luminosity</span>
+                  <span class="text-xs text-skin-muted">Hydration, glow &amp; sculpting</span>
+                </button>
+                <button onclick="selectQuizOption('focus', 'reset')" data-quiz-focus="reset" class="quiz-focus-btn p-4 rounded-2xl border border-skin-line bg-skin-base hover:border-skin-accent text-left transition-all">
+                  <span class="block font-serif text-xl font-semibold">Head-to-Toe Reset</span>
+                  <span class="text-xs text-skin-muted">Deep scalp &amp; relaxation ritual</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-skin-muted mb-3">2. How much time would you love to unwind?</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="selectQuizOption('time', 'express')" data-quiz-time="express" class="quiz-time-btn p-4 rounded-2xl border border-skin-line bg-skin-base hover:border-skin-accent text-left transition-all">
+                  <span class="block font-serif text-xl font-semibold">Under 90 Minutes</span>
+                  <span class="text-xs text-skin-muted">Focused, high-impact refresh</span>
+                </button>
+                <button onclick="selectQuizOption('time', 'indulgent')" data-quiz-time="indulgent" class="quiz-time-btn p-4 rounded-2xl border border-skin-line bg-skin-base hover:border-skin-accent text-left transition-all">
+                  <span class="block font-serif text-xl font-semibold">2+ Hours of Sanctuary</span>
+                  <span class="text-xs text-skin-muted">Complete unhurried transformation</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Result Box -->
+            <div id="quiz-result" class="hidden p-6 rounded-2xl bg-skin-surface border border-skin-accent/40 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-skin-accent">Your Tailored Match</span>
+                  <h3 id="quiz-rec-title" class="font-serif text-2xl font-semibold mt-1">Botanical Silk Gloss &amp; Signature Blowout</h3>
+                  <p id="quiz-rec-desc" class="text-sm text-skin-muted mt-1">Ideal for restoring mirror-like shine and bounce in 75 minutes.</p>
+                </div>
+                <button onclick="applyQuizRecommendation()" class="shrink-0 px-6 py-3 rounded-full bg-skin-accent text-skin-accentText text-sm font-medium shadow-glow hover:opacity-95 transition-all">
+                  Select This Ritual
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MEET THE ARTISANS (TEAM SHOWCASE) ==================== -->
+    <section id="artisans" class="py-20 bg-skin-surface/70 border-y border-skin-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14 reveal-up">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-skin-accent">Creative Collective</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mt-2">Meet Your Specialists</h2>
+          <p class="text-sm sm:text-base text-skin-muted mt-3">
+            Independent thinkers and gentle perfectionists dedicated to low-maintenance, grow-out-friendly beauty.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Artisan 1 -->
+          <div class="reveal-up bg-skin-elevated border border-skin-line rounded-3xl overflow-hidden shadow-soft flex flex-col justify-between group">
+            <div>
+              <div class="aspect-[4/5] overflow-hidden bg-skin-surface">
+                <img 
+                  src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=80" 
+                  alt="Clara Vance - Creative Color Director"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x750/E6DDD2/1F1C19?text=Clara+Vance';"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-6">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-skin-accent">Creative Color Director</span>
+                <h3 class="font-serif text-2xl font-semibold mt-1">Clara Vance</h3>
+                <p class="text-xs text-skin-muted mt-2 leading-relaxed">
+                  9 yrs experience. Known for effortless lived-in bronde melts, gray blending, and silk glosses.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button onclick="bookWithStylist('Clara Vance')" class="w-full py-2.5 rounded-full border border-skin-line text-xs font-semibold hover:bg-skin-accent hover:text-skin-accentText hover:border-skin-accent transition-colors">
+                Request Clara
+              </button>
+            </div>
+          </div>
+
+          <!-- Artisan 2 -->
+          <div class="reveal-up bg-skin-elevated border border-skin-line rounded-3xl overflow-hidden shadow-soft flex flex-col justify-between group" style="transition-delay: 80ms;">
+            <div>
+              <div class="aspect-[4/5] overflow-hidden bg-skin-surface">
+                <img 
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80" 
+                  alt="Maya Lin - Holistic Esthetician"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x750/E6DDD2/1F1C19?text=Maya+Lin';"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-6">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-skin-accent">Lead Holistic Esthetician</span>
+                <h3 class="font-serif text-2xl font-semibold mt-1">Maya Lin</h3>
+                <p class="text-xs text-skin-muted mt-2 leading-relaxed">
+                  7 yrs experience. Specializes in buccal facial sculpting, barrier repair, and lymphatic drainage.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button onclick="bookWithStylist('Maya Lin')" class="w-full py-2.5 rounded-full border border-skin-line text-xs font-semibold hover:bg-skin-accent hover:text-skin-accentText hover:border-skin-accent transition-colors">
+                Request Maya
+              </button>
+            </div>
+          </div>
+
+          <!-- Artisan 3 -->
+          <div class="reveal-up bg-skin-elevated border border-skin-line rounded-3xl overflow-hidden shadow-soft flex flex-col justify-between group" style="transition-delay: 160ms;">
+            <div>
+              <div class="aspect-[4/5] overflow-hidden bg-skin-surface">
+                <img 
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80" 
+                  alt="Julian Mercer - Precision Cut Architect"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x750/E6DDD2/1F1C19?text=Julian+Mercer';"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-6">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-skin-accent">Architectural Stylist</span>
+                <h3 class="font-serif text-2xl font-semibold mt-1">Julian Mercer</h3>
+                <p class="text-xs text-skin-muted mt-2 leading-relaxed">
+                  11 yrs experience. Master of dry-cutting, French bobs, curl-by-curl shaping, and razor texture.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button onclick="bookWithStylist('Julian Mercer')" class="w-full py-2.5 rounded-full border border-skin-line text-xs font-semibold hover:bg-skin-accent hover:text-skin-accentText hover:border-skin-accent transition-colors">
+                Request Julian
+              </button>
+            </div>
+          </div>
+
+          <!-- Artisan 4 -->
+          <div class="reveal-up bg-skin-elevated border border-skin-line rounded-3xl overflow-hidden shadow-soft flex flex-col justify-between group" style="transition-delay: 240ms;">
+            <div>
+              <div class="aspect-[4/5] overflow-hidden bg-skin-surface">
+                <img 
+                  src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=700&q=80" 
+                  alt="Elena Rostova - Scalp & Nail Spa Specialist"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x750/E6DDD2/1F1C19?text=Elena+Rostova';"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-6">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-skin-accent">Wellness &amp; Nail Artist</span>
+                <h3 class="font-serif text-2xl font-semibold mt-1">Elena Rostova</h3>
+                <p class="text-xs text-skin-muted mt-2 leading-relaxed">
+                  6 yrs experience. Expert in Japanese head-spa therapy, structured builder gels, and clean nail art.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button onclick="bookWithStylist('Elena Rostova')" class="w-full py-2.5 rounded-full border border-skin-line text-xs font-semibold hover:bg-skin-accent hover:text-skin-accentText hover:border-skin-accent transition-colors">
+                Request Elena
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GUEST LOVE / TESTIMONIALS ==================== -->
+    <section class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-skin-accent">Kind Words</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium mt-2">Stories From the Chair</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="reveal-up bg-skin-elevated border border-skin-line rounded-3xl p-7 shadow-soft">
+            <div class="text-skin-gold text-sm tracking-widest mb-4">★★★★★</div>
+            <p class="text-sm leading-relaxed text-skin-main italic">
+              "The calmest salon experience I have ever had. Clara spent 20 minutes just understanding my hair texture before mixing color. Six months later, my grow-out still looks intentional."
+            </p>
+            <div class="mt-6 pt-4 border-t border-skin-line flex items-center justify-between">
+              <span class="font-semibold text-xs">Hannah M.</span>
+              <span class="text-[11px] text-skin-muted">Dimensional Melt</span>
+            </div>
+          </div>
+
+          <div class="reveal-up bg-skin-elevated border border-skin-line rounded-3xl p-7 shadow-soft" style="transition-delay: 100ms;">
+            <div class="text-skin-gold text-sm tracking-widest mb-4">★★★★★</div>
+            <p class="text-sm leading-relaxed text-skin-main italic">
+              "Maya's botanical facial melted away months of tension. No aggressive extractions or harsh smells—just warm herbal compresses, sculpting massage, and genuine glow."
+            </p>
+            <div class="mt-6 pt-4 border-t border-skin-line flex items-center justify-between">
+              <span class="font-semibold text-xs">Devon K.</span>
+              <span class="text-[11px] text-skin-muted">Cellular Radiance Facial</span>
+            </div>
+          </div>
+
+          <div class="reveal-up bg-skin-elevated border border-skin-line rounded-3xl p-7 shadow-soft" style="transition-delay: 200ms;">
+            <div class="text-skin-gold text-sm tracking-widest mb-4">★★★★★</div>
+            <p class="text-sm leading-relaxed text-skin-main italic">
+              "From the chamomile welcome tea to Julian's precision dry cut, every touchpoint feels elevated yet completely unpretentious. Truly a neighborhood gem."
+            </p>
+            <div class="mt-6 pt-4 border-t border-skin-line flex items-center justify-between">
+              <span class="font-semibold text-xs">Sophia R.</span>
+              <span class="text-[11px] text-skin-muted">Signature Dry Cut</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== APPOINTMENT REQUEST & CONTACT SECTION ==================== -->
+    <section id="booking" class="py-20 lg:py-28 bg-skin-surface/70 border-t border-skin-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          
+          <!-- Left Info & Studio Hours -->
+          <div class="lg:col-span-5 space-y-8 reveal-up">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-[0.2em] text-skin-accent">Reserve Your Visit</span>
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium mt-2 leading-tight">
+                Begin Your Ritual.
+              </h2>
+              <p class="text-sm sm:text-base text-skin-muted mt-4 leading-relaxed">
+                Submit your preferred date, service, and specialist. Our concierge responds within 2 business hours to finalize your chair reservation.
+              </p>
+            </div>
+
+            <!-- Studio Contact Card -->
+            <div class="bg-skin-elevated border border-skin-line rounded-3xl p-6 sm:p-8 space-y-6 shadow-soft">
+              <div>
+                <h3 class="font-serif text-xl font-semibold">Sanctuary Location</h3>
+                <p class="text-sm text-skin-muted mt-1">418 Mercer Courtyard, Suite 200<br>SoHo District &bull; Complimentary Valet Available</p>
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="font-serif text-xl font-semibold">Direct Concierge</h3>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button onclick="copyContactText('(555) 234-8890', 'Studio phone copied to clipboard!')" class="px-4 py-2 rounded-full bg-skin-surface hover:bg-skin-accent hover:text-skin-accentText text-xs font-medium transition-colors flex items-center gap-2">
+                    <span>(555) 234-8890</span>
+                    <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  </button>
+                  <button onclick="copyContactText('hello@lumiereatelier.demo', 'Concierge email copied!')" class="px-4 py-2 rounded-full bg-skin-surface hover:bg-skin-accent hover:text-skin-accentText text-xs font-medium transition-colors flex items-center gap-2">
+                    <span>hello@lumiereatelier.demo</span>
+                    <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-skin-line">
+                <h3 class="font-serif text-xl font-semibold mb-2">Atelier Hours</h3>
+                <ul class="text-xs sm:text-sm text-skin-muted space-y-1.5">
+                  <li class="flex justify-between"><span>Tuesday – Friday</span><span class="font-medium text-skin-main">9:30 AM – 8:00 PM</span></li>
+                  <li class="flex justify-between"><span>Saturday</span><span class="font-medium text-skin-main">9:00 AM – 6:00 PM</span></li>
+                  <li class="flex justify-between"><span>Sunday – Monday</span><span class="italic">Rest &amp; Private Bridal Only</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Booking Form -->
+          <div class="lg:col-span-7 reveal-up">
+            <div class="bg-skin-elevated border border-skin-line rounded-[32px] p-6 sm:p-10 shadow-soft">
+              
+              <!-- Form View -->
+              <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-skin-muted mb-2">Full Name *</label>
+                    <input type="text" id="guest-name" required placeholder="e.g. Camille Laurent" class="w-full px-4 py-3.5 rounded-2xl bg-skin-base border border-skin-line text-sm focus:outline-none focus:border-skin-accent transition-colors" />
+                  </div>
+                  <div>
+                    <label for="guest-phone" class="block text-xs font-semibold uppercase tracking-wider text-skin-muted mb-2">Mobile Number *</label>
+                    <input type="tel" id="guest-phone" required placeholder="(555) 019-2834" class="w-full px-4 py-3.5 rounded-2xl bg-skin-base border border-skin-line text-sm focus:outline-none focus:border-skin-accent transition-colors" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="guest-email" class="block text-xs font-semibold uppercase tracking-wider text-skin-muted mb-2">Email Address *</label>
+                    <input type="email" id="guest-email" required placeholder="camille@example.com" class="w-full px-4 py-3.5 rounded-2xl bg-skin-base border border-skin-line text-sm focus:outline-none focus:border-skin-accent transition-colors" />
+                  </div>
+                  <div>
+                    <label for="guest-date" class="block text-xs font-semibold uppercase tracking-wider text-skin-muted mb-2">Preferred Date *</label>
+                    <input type="date" id="guest-date" required class="w-full px-4 py-3.5 rounded-2xl bg-skin-base border border-skin-line text-sm focus:outline-none focus:border-skin-accent transition-colors" />
+                  </div>
+                </div>
+
+                <!-- Preferred Time Window Pills -->
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-skin-muted mb-2">Preferred Time Window</label>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <button type="button" onclick="selectTimeSlot('Morning (9:30 AM – 12 PM)')" data-slot="Morning (9:30 AM – 12 PM)" class="time-slot-btn py-3 px-3 rounded-2xl border border-skin-accent bg-skin-surface text-xs font-semibold text-skin-main transition-all">
+                      Morning
+                    </button>
+                    <button type="button" onclick="selectTimeSlot('Afternoon (12 PM – 4 PM)')" data-slot="Afternoon (12 PM – 4 PM)" class="time-slot-btn py-3 px-3 rounded-2xl border border-skin-line bg-skin-base text-xs font-medium text-skin-muted hover:text-skin-main transition-all">
+                      Afternoon
+                    </button>
+                    <button type="button" onclick="selectTimeSlot('Evening (4 PM – 7:30 PM)')" data-slot="Evening (4 PM – 7:30 PM)" class="time-slot-btn py-3 px-3 rounded-2xl border border-skin-line bg-skin-base text-xs font-medium text-skin-muted hover:text-skin-main transition-all">
+                      Evening
+                    </button>
+                  </div>
+                  <input type="hidden" id="selected-time-slot" value="Morning (9:30 AM – 12 PM)" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="booking-service" class="block text-xs font-semibold uppercase tracking-wider text-skin-muted mb-2">Primary Ritual / Service</label>
+                    <select id="booking-service" class="w-full px-4 py-3.5 rounded-2xl bg-skin-base border border-skin-line text-sm focus:outline-none focus:border-skin-accent transition-colors">
+                      <option value="Signature Dry Cut & Silk Blowout ($95)">Signature Dry Cut &amp; Blowout ($95)</option>
+                      <option value="Dimensional Lived-In Balayage ($240)">Dimensional Lived-In Balayage ($240)</option>
+                      <option value="Botanical Gloss & Bond Repair ($110)">Botanical Gloss &amp; Bond Repair ($110)</option>
+                      <option value="Glass-Skin Cellular Radiance Facial ($155)">Glass-Skin Radiance Facial ($155)</option>
+                      <option value="Buccal Sculpt & Lymphatic Lift ($185)">Buccal Sculpt &amp; Lymphatic Lift ($185)</option>
+                      <option value="Japanese Head-Spa & Scalp Detox ($130)">Japanese Head-Spa &amp; Scalp Detox ($130)</option>
+                      <option value="Structured Gel Manicure & Hand Spa ($75)">Structured Gel Manicure ($75)</option>
+                      <option value="Custom Multi-Service Package">Custom Package (See Notes)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="booking-stylist" class="block text-xs font-semibold uppercase tracking-wider text-skin-muted mb-2">Preferred Specialist</label>
+                    <select id="booking-stylist" class="w-full px-4 py-3.5 rounded-2xl bg-skin-base border border-skin-line text-sm focus:outline-none focus:border-skin-accent transition-colors">
+                      <option value="First Available Specialist">First Available Specialist</option>
+                      <option value="Clara Vance">Clara Vance (Creative Color)</option>
+                      <option value="Maya Lin">Maya Lin (Holistic Skin)</option>
+                      <option value="Julian Mercer">Julian Mercer (Precision Cut)</option>
+                      <option value="Elena Rostova">Elena Rostova (Scalp &amp; Nails)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="booking-notes" class="block text-xs font-semibold uppercase tracking-wider text-skin-muted mb-2">Hair/Skin History or Special Requests</label>
+                  <textarea id="booking-notes" rows="3" placeholder="Tell us about your hair goals, sensitivity preferences, or selected menu items..." class="w-full px-4 py-3 rounded-2xl bg-skin-base border border-skin-line text-sm focus:outline-none focus:border-skin-accent transition-colors"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 px-6 rounded-full bg-skin-accent text-skin-accentText font-medium text-base shadow-glow hover:opacity-95 transition-all active:scale-99">
+                  Request Appointment Confirmation
+                </button>
+                <p class="text-[11px] text-center text-skin-muted">
+                  No deposit required to request. Free rescheduling up to 24 hours prior.
+                </p>
+              </form>
+
+              <!-- Interactive Confirmation Receipt State (Hidden until submitted) -->
+              <div id="booking-confirmation" class="hidden text-center py-6 space-y-6">
+                <div class="w-16 h-16 rounded-full bg-skin-accent text-skin-accentText mx-auto flex items-center justify-center shadow-glow">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <div>
+                  <span id="conf-ref" class="text-xs font-bold uppercase tracking-widest text-skin-accent">REF #LUM-4821</span>
+                  <h3 class="font-serif text-3xl font-semibold mt-1">We Cannot Wait to Welcome You</h3>
+                  <p id="conf-subtext" class="text-sm text-skin-muted mt-2 max-w-md mx-auto">
+                    Your chair request has been logged. Our concierge will send a confirmation text shortly.
+                  </p>
+                </div>
+
+                <div class="bg-skin-surface rounded-2xl p-5 text-left text-sm space-y-2 max-w-md mx-auto border border-skin-line">
+                  <div class="flex justify-between"><span class="text-skin-muted">Guest:</span><span id="conf-name" class="font-semibold"></span></div>
+                  <div class="flex justify-between"><span class="text-skin-muted">Ritual:</span><span id="conf-service" class="font-semibold text-right max-w-[220px]"></span></div>
+                  <div class="flex justify-between"><span class="text-skin-muted">Specialist:</span><span id="conf-stylist" class="font-semibold"></span></div>
+                  <div class="flex justify-between"><span class="text-skin-muted">Date &amp; Window:</span><span id="conf-datetime" class="font-semibold"></span></div>
+                </div>
+
+                <button onclick="resetBookingForm()" class="px-6 py-3 rounded-full border border-skin-line text-xs font-semibold hover:bg-skin-surface transition-colors">
+                  Book Another Experience
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-skin-base border-t border-skin-line py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-xl bg-skin-accent text-skin-accentText flex items-center justify-center font-serif font-semibold">L</div>
+        <span class="font-serif text-xl font-semibold">Lumière Atelier</span>
+      </div>
+      <p class="text-xs text-skin-muted text-center">
+        &copy; <span id="current-year"></span> Lumière Hair &amp; Botanical Spa. Crafted for calm, intentional beauty.
+      </p>
+      <div class="flex items-center gap-5 text-xs font-medium text-skin-muted">
+        <a href="#services" class="hover:text-skin-main transition-colors">Menu</a>
+        <a href="#artisans" class="hover:text-skin-main transition-colors">Team</a>
+        <a href="#booking" class="hover:text-skin-main transition-colors">Reserve</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. Service Catalog Data (100% Original, Neutral & Adaptable)
+    const servicesData = [
+      {
+        id: 'cut-blowout',
+        category: 'hair',
+        title: 'Signature Dry Cut & Silk Blowout',
+        duration: 60,
+        price: 95,
+        desc: 'Tailored architectural haircut followed by an aromatic wash ritual and bouncy round-brush finish.'
+      },
+      {
+        id: 'balayage-melt',
+        category: 'hair',
+        title: 'Dimensional Lived-In Balayage',
+        duration: 180,
+        price: 240,
+        desc: 'Hand-painted sunlit ribbons with custom root smudge and bond-building botanical gloss for soft grow-out.'
+      },
+      {
+        id: 'botanical-gloss',
+        category: 'hair',
+        title: 'Botanical Gloss & Bond Repair',
+        duration: 60,
+        price: 110,
+        desc: 'Ammonia-free translucent shine veil paired with deep amino-acid hydration mask and warm towel wrap.'
+      },
+      {
+        id: 'radiance-facial',
+        category: 'skin',
+        title: 'Glass-Skin Cellular Radiance Facial',
+        duration: 75,
+        price: 155,
+        desc: 'Gentle enzymatic exfoliation, cryo-globe sculpting, and cold-pressed botanical lipid infusion.'
+      },
+      {
+        id: 'buccal-lift',
+        category: 'skin',
+        title: 'Buccal Sculpt & Lymphatic Lift',
+        duration: 90,
+        price: 185,
+        desc: 'Deep intra-oral and facial contour massage designed to release jaw tension and boost natural lift.'
+      },
+      {
+        id: 'head-spa',
+        category: 'wellness',
+        title: 'Japanese Head-Spa & Scalp Detox',
+        duration: 75,
+        price: 130,
+        desc: 'Micro-mist steam therapy, rosemary-clay scalp exfoliation, and waterfall rinse for ultimate calm.'
+      },
+      {
+        id: 'gel-manicure',
+        category: 'wellness',
+        title: 'Structured Gel Manicure & Hand Spa',
+        duration: 60,
+        price: 75,
+        desc: 'Meticulous cuticle care, strengthening non-toxic builder gel, and warm shea butter hand massage.'
+      },
+      {
+        id: 'bridal-editorial',
+        category: 'hair',
+        title: 'Editorial Styling & Occasion Updo',
+        duration: 75,
+        price: 125,
+        desc: 'Effortless chignons, romantic waves, or sleek red-carpet polish crafted to last all evening.'
+      }
+    ];
+
+    let selectedServices = [];
+    let currentCategory = 'all';
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      
+      // Set default date picker to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dateInput = document.getElementById('guest-date');
+      if (dateInput) {
+        dateInput.value = tomorrow.toISOString().split('T')[0];
+        dateInput.min = new Date().toISOString().split('T')[0];
+      }
+
+      renderServices('all');
+      initBeforeAfterSlider();
+      initScrollReveal();
+      setTheme('default');
+    });
+
+    // 2. Render Service Cards
+    function renderServices(category) {
+      const grid = document.getElementById('services-grid');
+      const filtered = category === 'all' 
+        ? servicesData 
+        : servicesData.filter(item => item.category === category);
+
+      grid.innerHTML = filtered.map(service => {
+        const isSelected = selectedServices.some(s => s.id === service.id);
+        return `
+          <div class="bg-skin-elevated border ${isSelected ? 'border-skin-accent ring-1 ring-skin-accent' : 'border-skin-line'} rounded-3xl p-6 shadow-soft flex flex-col justify-between transition-all duration-200">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold leading-snug">${service.title}</h3>
+                <span class="font-serif text-xl font-semibold text-skin-accent shrink-0">$${service.price}</span>
+              </div>
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-skin-muted mt-1">${service.duration} mins</span>
+              <p class="text-xs sm:text-sm text-skin-muted mt-3 leading-relaxed">${service.desc}</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-skin-line flex items-center justify-between">
+              <button 
+                onclick="toggleServiceEstimate('${service.id}')" 
+                class="w-full py-2.5 px-4 rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${
+                  isSelected 
+                    ? 'bg-skin-accent text-skin-accentText' 
+                    : 'bg-skin-surface text-skin-main hover:bg-skin-accent hover:text-skin-accentText'
+                }">
+                ${isSelected ? '✓ Added to Visit' : '+ Add to Estimate'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterServices(category) {
+      currentCategory = category;
+      document.querySelectorAll('.service-tab').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'service-tab px-5 py-2.5 rounded-full text-sm font-medium bg-skin-accent text-skin-accentText shadow-sm transition-all';
+        } else {
+          btn.className = 'service-tab px-5 py-2.5 rounded-full text-sm font-medium bg-skin-surface text-skin-muted hover:text-skin-main transition-all';
+        }
+      });
+      renderServices(category);
+    }
+
+    // 3. Interactive Session Estimator Logic
+    function toggleServiceEstimate(serviceId) {
+      const idx = selectedServices.findIndex(s => s.id === serviceId);
+      const serviceObj = servicesData.find(s => s.id === serviceId);
+      
+      if (idx > -1) {
+        selectedServices.splice(idx, 1);
+        showToast(`Removed "${serviceObj.title}"`);
+      } else {
+        selectedServices.push(serviceObj);
+        showToast(`Added "${serviceObj.title}" to planner`);
+      }
+
+      renderServices(currentCategory);
+      updateEstimatorUI();
+    }
+
+    function updateEstimatorUI() {
+      const listEl = document.getElementById('estimator-list');
+      const countEl = document.getElementById('estimator-count');
+      const durEl = document.getElementById('estimator-duration');
+      const totalEl = document.getElementById('estimator-total');
+      const clearBtn = document.getElementById('clear-estimate-btn');
+
+      countEl.textContent = selectedServices.length;
+
+      if (selectedServices.length === 0) {
+        listEl.innerHTML = `<p class="text-sm text-skin-muted text-center italic">Select one or more rituals from the menu to preview your estimated time and investment.</p>`;
+        durEl.textContent = '0 mins';
+        totalEl.textContent = '$0';
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      let totalMins = 0;
+      let totalPrice = 0;
+
+      listEl.innerHTML = selectedServices.map(item => {
+        totalMins += item.duration;
+        totalPrice += item.price;
+        return `
+          <div class="flex items-center justify-between text-xs bg-skin-surface/80 px-3.5 py-2.5 rounded-xl">
+            <span class="font-medium text-skin-main truncate pr-2">${item.title}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-semibold">$${item.price}</span>
+              <button onclick="toggleServiceEstimate('${item.id}')" aria-label="Remove" class="text-skin-muted hover:text-skin-main font-bold px-1">&times;</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      durEl.textContent = hrs > 0 ? `${hrs} hr ${mins > 0 ? mins + ' min' : ''}` : `${mins} mins`;
+      totalEl.textContent = `$${totalPrice}`;
+    }
+
+    function clearEstimate() {
+      selectedServices = [];
+      renderServices(currentCategory);
+      updateEstimatorUI();
+      showToast('Visit planner cleared');
+    }
+
+    function transferEstimateToBooking() {
+      const bookingSection = document.getElementById('booking');
+      const serviceSelect = document.getElementById('booking-service');
+      const notesField = document.getElementById('booking-notes');
+
+      if (selectedServices.length === 1) {
+        const matchVal = `${selectedServices[0].title} ($${selectedServices[0].price})`;
+        for (let i = 0; i < serviceSelect.options.length; i++) {
+          if (serviceSelect.options[i].text.includes(selectedServices[0].title.split(' ')[0])) {
+            serviceSelect.selectedIndex = i;
+            break;
+          }
+        }
+      } else if (selectedServices.length > 1) {
+        serviceSelect.value = 'Custom Multi-Service Package';
+        const summary = selectedServices.map(s => `${s.title} ($${s.price})`).join(', ');
+        notesField.value = `Selected Custom Package: ${summary}`;
+      }
+
+      bookingSection.scrollIntoView({ behavior: 'smooth' });
+      showToast('Rituals pre-filled in booking form!');
+    }
+
+    // 4. Interactive Before / After Transformation Drag Slider
+    const transformationCases = [
+      {
+        img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=85',
+        fallback: 'https://placehold.co/1000x750/5D7061/FFFFFF?text=Sunlit+Dimensional+Melt'
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85',
+        fallback: 'https://placehold.co/1000x750/A86458/FFFFFF?text=Cellular+Radiance+Facial'
+      }
+    ];
+
+    function switchTransformation(index) {
+      const afterImg = document.getElementById('ba-after-img');
+      const beforeImg = document.getElementById('ba-before-img');
+      const chosen = transformationCases[index];
+
+      afterImg.src = chosen.img;
+      beforeImg.src = chosen.img;
+
+      [0, 1].forEach(i => {
+        const btn = document.getElementById(`case-btn-${i}`);
+        if (i === index) {
+          btn.className = 'w-full text-left p-4 rounded-2xl bg-skin-elevated border-2 border-skin-accent shadow-sm transition-all';
+        } else {
+          btn.className = 'w-full text-left p-4 rounded-2xl bg-skin-elevated/60 border border-skin-line hover:bg-skin-elevated transition-all';
+        }
+      });
+    }
+
+    function initBeforeAfterSlider() {
+      const container = document.getElementById('ba-container');
+      const beforeWrapper = document.getElementById('ba-before-wrapper');
+      const handle = document.getElementById('ba-handle');
+      let isDragging = false;
+
+      const updateSliderPosition = (clientX) => {
+        const rect = container.getBoundingClientRect();
+        let x = clientX - rect.left;
+        x = Math.max(0, Math.min(x, rect.width));
+        const percent = (x / rect.width) * 100;
+        beforeWrapper.style.width = `${percent}%`;
+        handle.style.left = `${percent}%`;
+      };
+
+      // Mouse Events
+      container.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        updateSliderPosition(e.clientX);
+      });
+      window.addEventListener('mouseup', () => isDragging = false);
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        updateSliderPosition(e.clientX);
+      });
+
+      // Touch Events for Mobile/Tablet
+      container.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        if (e.touches[0]) updateSliderPosition(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener('touchend', () => isDragging = false);
+      container.addEventListener('touchmove', (e) => {
+        if (!isDragging || !e.touches[0]) return;
+        updateSliderPosition(e.touches[0].clientX);
+      }, { passive: true });
+    }
+
+    // 5. Interactive "Find Your Ritual" Mini-Quiz
+    const quizState = { focus: null, time: null };
+    const quizRecommendations = {
+      'hair-express': {
+        title: 'Botanical Gloss & Bond Repair ($110)',
+        desc: '60-minute shine-boosting treatment with amino-acid mask and signature blowout.',
+        selectVal: 'Botanical Gloss & Bond Repair ($110)'
+      },
+      'hair-indulgent': {
+        title: 'Dimensional Lived-In Balayage ($240)',
+        desc: '3-hour bespoke hand-painted color transformation with root melt and silk finish.',
+        selectVal: 'Dimensional Lived-In Balayage ($240)'
+      },
+      'skin-express': {
+        title: 'Glass-Skin Cellular Radiance Facial ($155)',
+        desc: '75-minute enzymatic glow ritual with cryo-sculpting and barrier hydration.',
+        selectVal: 'Glass-Skin Cellular Radiance Facial ($155)'
+      },
+      'skin-indulgent': {
+        title: 'Buccal Sculpt & Lymphatic Lift ($185)',
+        desc: '90-minute restorative facial contouring massage for deep tension release and lift.',
+        selectVal: 'Buccal Sculpt & Lymphatic Lift ($185)'
+      },
+      'reset-express': {
+        title: 'Japanese Head-Spa & Scalp Detox ($130)',
+        desc: '75-minute micro-mist scalp therapy and waterfall relaxation ritual.',
+        selectVal: 'Japanese Head-Spa & Scalp Detox ($130)'
+      },
+      'reset-indulgent': {
+        title: 'Head-Spa + Structured Gel Manicure Package',
+        desc: '2.5 hours of complete sensory restoration from crown to fingertips.',
+        selectVal: 'Custom Multi-Service Package'
+      }
+    };
+
+    function selectQuizOption(step, value) {
+      quizState[step] = value;
+
+      if (step === 'focus') {
+        document.querySelectorAll('.quiz-focus-btn').forEach(btn => {
+          btn.classList.toggle('border-skin-accent', btn.dataset.quizFocus === value);
+          btn.classList.toggle('bg-skin-surface', btn.dataset.quizFocus === value);
+        });
+      } else {
+        document.querySelectorAll('.quiz-time-btn').forEach(btn => {
+          btn.classList.toggle('border-skin-accent', btn.dataset.quizTime === value);
+          btn.classList.toggle('bg-skin-surface', btn.dataset.quizTime === value);
+        });
+      }
+
+      if (quizState.focus && quizState.time) {
+        const key = `${quizState.focus}-${quizState.time}`;
+        const rec = quizRecommendations[key];
+        document.getElementById('quiz-rec-title').textContent = rec.title;
+        document.getElementById('quiz-rec-desc').textContent = rec.desc;
+        document.getElementById('quiz-result').classList.remove('hidden');
+      }
+    }
+
+    function applyQuizRecommendation() {
+      const key = `${quizState.focus}-${quizState.time}`;
+      const rec = quizRecommendations[key];
+      if (!rec) return;
+
+      const selectEl = document.getElementById('booking-service');
+      selectEl.value = rec.selectVal;
+      if (rec.selectVal === 'Custom Multi-Service Package') {
+        document.getElementById('booking-notes').value = `Quiz Match: ${rec.title}`;
+      }
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast('Recommended ritual applied to form!');
+    }
+
+    // 6. Specialist Direct Pre-fill
+    function bookWithStylist(stylistName) {
+      const stylistSelect = document.getElementById('booking-stylist');
+      stylistSelect.value = stylistName;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast(`${stylistName} selected as your specialist`);
+    }
+
+    // 7. Booking Form Interactions & Confirmation
+    function selectTimeSlot(slotLabel) {
+      document.getElementById('selected-time-slot').value = slotLabel;
+      document.querySelectorAll('.time-slot-btn').forEach(btn => {
+        if (btn.dataset.slot === slotLabel) {
+          btn.className = 'time-slot-btn py-3 px-3 rounded-2xl border border-skin-accent bg-skin-surface text-xs font-semibold text-skin-main transition-all';
+        } else {
+          btn.className = 'time-slot-btn py-3 px-3 rounded-2xl border border-skin-line bg-skin-base text-xs font-medium text-skin-muted hover:text-skin-main transition-all';
+        }
+      });
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const date = document.getElementById('guest-date').value;
+      const slot = document.getElementById('selected-time-slot').value;
+      const service = document.getElementById('booking-service').value;
+      const stylist = document.getElementById('booking-stylist').value;
+
+      const randomRef = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('conf-ref').textContent = `REF #LUM-${randomRef}`;
+      document.getElementById('conf-name').textContent = name;
+      document.getElementById('conf-service').textContent = service;
+      document.getElementById('conf-stylist').textContent = stylist;
+      document.getElementById('conf-datetime').textContent = `${date} • ${slot.split(' ')[0]}`;
+
+      document.getElementById('booking-form').classList.add('hidden');
+      document.getElementById('booking-confirmation').classList.remove('hidden');
+      showToast('Appointment request received!');
+    }
+
+    function resetBookingForm() {
+      document.getElementById('booking-form').reset();
+      document.getElementById('booking-confirmation').classList.add('hidden');
+      document.getElementById('booking-form').classList.remove('hidden');
+    }
+
+    // 8. Copy to Clipboard Helper (iFrame-Safe execCommand)
+    function copyContactText(text, message) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast('Contact: ' + text);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 9. Floating Palette Switcher for Multi-Client Demos
+    function setTheme(themeName) {
+      if (themeName === 'default') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', themeName);
+      }
+
+      document.querySelectorAll('.theme-dot').forEach(dot => {
+        if (dot.dataset.themeBtn === themeName) {
+          dot.classList.add('ring-skin-main', 'scale-110');
+        } else {
+          dot.classList.remove('ring-skin-main', 'scale-110');
+        }
+      });
+    }
+
+    // 10. Toast Notification Helper
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 3000);
+    }
+
+    // 11. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 12. Scroll Reveal Animation Observer
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
