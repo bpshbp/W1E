@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Space X | Speed. Strategy. Success. — Consult. Accelerate. Grow.</title>
+    <meta name="description" content="AI Space X by Mr. Ajinkya D Tambe — Expert Speed Business Consulting and Speed Personal Consulting to help you grow faster in business and in life.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Refined Editorial Serif (Playfair Display) + Modern Geometric Display (Outfit) + Crisp Body (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        editorial: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cosmic: {
+                            950: '#040C1E',
+                            900: '#071738',
+                            800: '#0B2454',
+                            700: '#103578',
+                        },
+                        electric: {
+                            500: '#1A73E8',
+                            600: '#0B5ED7',
+                            400: '#38BDF8',
+                        },
+                        ice: {
+                            50: '#F5F9FF',
+                            100: '#EBF3FF',
+                            200: '#D6E6FF',
+                        },
+                        whatsapp: {
+                            500: '#22C55E',
+                            600: '#16A34A',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 12px 32px -8px rgba(7, 23, 56, 0.08)',
+                        'glow-blue': '0 10px 30px -5px rgba(26, 115, 232, 0.45)',
+                        'glow-green': '0 10px 30px -5px rgba(34, 197, 94, 0.4)',
+                        'card-hover': '0 20px 40px -12px rgba(11, 36, 84, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Animations & Visual Effects -->
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #0F172A;
+            overflow-x: hidden;
+            background-color: #FFFFFF;
+        }
+
+        /* Cosmic Hero Gradient matching Reference Layout */
+        .hero-cosmic-bg {
+            background: radial-gradient(circle at 75% 35%, rgba(28, 100, 242, 0.35) 0%, rgba(7, 23, 56, 0.92) 48%, #040C1E 100%),
+                        linear-gradient(125deg, #040C1E 0%, #07193D 55%, #0C2A63 100%);
+        }
+
+        /* Subtle Starfield Dots */
+        .starfield {
+            background-image:
+                radial-gradient(1.5px 1.5px at 15% 25%, rgba(255,255,255,0.75) 50%, transparent 100%),
+                radial-gradient(1px 1px at 35% 65%, rgba(147,197,253,0.7) 50%, transparent 100%),
+                radial-gradient(2px 2px at 65% 20%, rgba(255,255,255,0.6) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 85% 45%, rgba(56,189,248,0.8) 50%, transparent 100%),
+                radial-gradient(1px 1px at 50% 80%, rgba(255,255,255,0.5) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 22% 85%, rgba(186,230,253,0.6) 50%, transparent 100%);
+            background-size: 420px 420px;
+            animation: driftStars 45s linear infinite;
+        }
+
+        @keyframes driftStars {
+            from { background-position: 0 0; }
+            to { background-position: 420px -420px; }
+        }
+
+        /* Rocket Gentle Hover / Ascent Float */
+        @keyframes rocketFloat {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .animate-rocket {
+            animation: rocketFloat 4.2s ease-in-out infinite;
+        }
+
+        /* Flame Pulse */
+        @keyframes flameFlicker {
+            0%, 100% { opacity: 0.9; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(1.12); }
+        }
+        .animate-flame {
+            transform-origin: top center;
+            animation: flameFlicker 0.6s ease-in-out infinite;
+        }
+
+        /* Rising Chart Bars */
+        @keyframes barGlow {
+            0%, 100% { opacity: 0.65; }
+            50% { opacity: 1; }
+        }
+        .chart-bar {
+            animation: barGlow 3s ease-in-out infinite;
+        }
+
+        /* Page Transition Fade */
+        .page-view {
+            display: none;
+            animation: pageFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* WhatsApp Floating Pulse Ring */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.75; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        .wa-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: rgba(34, 197, 94, 0.55);
+            animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+            z-index: -1;
+        }
+
+        /* Section Decorative Lines (Matching Reference Headers) */
+        .section-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #38BDF8, #1A73E8);
+        }
+        .section-line-right {
+            height: 2px;
+            background: linear-gradient(90deg, #1A73E8, #38BDF8, transparent);
+        }
+
+        /* Glassmorphism Nav */
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Active Nav Link Underline */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0%;
+            height: 2.5px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #0B5ED7, #38BDF8);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active-link::after {
+            width: 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0B5ED7;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="sticky top-0 z-50 nav-glass border-b border-slate-200/80 transition-shadow duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo (Custom SVG matching reference logo style) -->
+                <a href="#home" onclick="navigateTo('home', event)" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 flex items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-sky-100 p-1.5 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AI Space X Logo">
+                            <!-- Stylized Futuristic 'A' -->
+                            <path d="M12 52L29 12H36L52 52H42.5L39 43H25L21.5 52H12Z" fill="url(#logoGrad1)"/>
+                            <path d="M27.8 35.5H36.2L32 23.5L27.8 35.5Z" fill="#FFFFFF"/>
+                            <!-- Orbital Swoop -->
+                            <path d="M7 42C16 25 38 15 58 17C46 21 28 32 14 48C10 47 7.5 45 7 42Z" fill="url(#logoGrad2)"/>
+                            <circle cx="53" cy="17" r="2.8" fill="#38BDF8"/>
+                            <defs>
+                                <linearGradient id="logoGrad1" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#0B5ED7"/>
+                                    <stop offset="1" stop-color="#071738"/>
+                                </linearGradient>
+                                <linearGradient id="logoGrad2" x1="7" y1="45" x2="58" y2="17" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38BDF8"/>
+                                    <stop offset="1" stop-color="#1D4ED8"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-cosmic-900 leading-none">
+                            AI Space <span class="text-electric-500">X</span>
+                        </span>
+                        <span class="text-[11px] font-semibold tracking-wider text-slate-500 uppercase mt-0.5">
+                            Consult. Accelerate. Grow.
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+                    <a href="#home" onclick="navigateTo('home', event)" data-nav="home" class="nav-link active-link text-sm font-semibold text-cosmic-900 hover:text-electric-500 transition-colors">Home</a>
+                    <a href="#about" onclick="navigateTo('about', event)" data-nav="about" class="nav-link text-sm font-semibold text-slate-600 hover:text-electric-500 transition-colors">About Us</a>
+                    <a href="#services" onclick="navigateTo('services', event)" data-nav="services" class="nav-link text-sm font-semibold text-slate-600 hover:text-electric-500 transition-colors">Services</a>
+                    <a href="#case-studies" onclick="navigateTo('case-studies', event)" data-nav="case-studies" class="nav-link text-sm font-semibold text-slate-600 hover:text-electric-500 transition-colors">Case Studies</a>
+                    <a href="#contact" onclick="navigateTo('contact', event)" data-nav="contact" class="nav-link text-sm font-semibold text-slate-600 hover:text-electric-500 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop Right CTA -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="https://wa.me/919284665067?text=Hello%20Mr.%20Ajinkya%2C%20I%20would%20like%20to%20know%20more%20about%20AI%20Space%20X%20Speed%20Consulting." target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-green-50 text-whatsapp-600 hover:bg-whatsapp-500 hover:text-white transition-all duration-300 shadow-sm"
+                       title="Quick Chat on WhatsApp">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                    </a>
+                    <button onclick="openBookingModal()"
+                            class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-cosmic-800 to-electric-600 hover:from-electric-600 hover:to-electric-500 text-white text-sm font-semibold shadow-glow-blue transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>Book Appointment</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button onclick="toggleMobileMenu()" id="mobileMenuBtn" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-cosmic-900 bg-ice-50 hover:bg-ice-100 transition-colors" aria-label="Open Menu">
+                    <i class="fa-solid fa-bars text-xl" id="mobileMenuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-xl px-4 pt-3 pb-6 space-y-2">
+            <a href="#home" onclick="navigateTo('home', event); toggleMobileMenu(false);" data-nav-mobile="home" class="block px-4 py-3 rounded-xl font-semibold text-electric-600 bg-ice-50">Home</a>
+            <a href="#about" onclick="navigateTo('about', event); toggleMobileMenu(false);" data-nav-mobile="about" class="block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">About Us</a>
+            <a href="#services" onclick="navigateTo('services', event); toggleMobileMenu(false);" data-nav-mobile="services" class="block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">Services</a>
+            <a href="#case-studies" onclick="navigateTo('case-studies', event); toggleMobileMenu(false);" data-nav-mobile="case-studies" class="block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">Case Studies & Reviews</a>
+            <a href="#contact" onclick="navigateTo('contact', event); toggleMobileMenu(false);" data-nav-mobile="contact" class="block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">Contact</a>
+            <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                <button onclick="toggleMobileMenu(false); openBookingModal();" class="w-full py-3 px-5 rounded-full bg-gradient-to-r from-cosmic-800 to-electric-600 text-white font-semibold flex items-center justify-center gap-2 shadow-md">
+                    <i class="fa-regular fa-calendar-check"></i> Book Appointment
+                </button>
+                <a href="https://wa.me/919284665067?text=Hello%20Mr.%20Ajinkya%2C%20I%20would%20like%20to%20book%20a%20Speed%20Consulting%20session." target="_blank" rel="noopener noreferrer"
+                   class="w-full py-3 px-5 rounded-full bg-whatsapp-500 text-white font-semibold flex items-center justify-center gap-2 shadow-md">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main id="appMain">
+
+        <!-- =================================================================== -->
+        <!-- PAGE 1: HOME                                                        -->
+        <!-- =================================================================== -->
+        <section id="page-home" class="page-view active">
+
+            <!-- HERO SECTION (Inspired Directly by Reference Composition) -->
+            <div class="relative hero-cosmic-bg overflow-hidden">
+                <!-- Animated Starfield Overlay -->
+                <div class="absolute inset-0 starfield pointer-events-none"></div>
+
+                <!-- Ambient Glowing Orbs -->
+                <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 right-1/4 w-[28rem] h-[28rem] bg-sky-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-24">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+                        <!-- Left Hero Copy -->
+                        <div class="lg:col-span-7 text-left z-10">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-sky-300 text-xs sm:text-sm font-medium mb-6">
+                                <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                                <span>Led by Mr. Ajinkya D Tambe • Global Virtual Consulting</span>
+                            </div>
+
+                            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.1]">
+                                AI Space X
+                                <span class="block mt-2">
+                                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-cyan-300 font-editorial italic font-bold pr-1">Speed.</span>
+                                    Strategy. Success.
+                                </span>
+                            </h1>
+
+                            <p class="mt-6 text-base sm:text-lg lg:text-xl text-blue-100/90 max-w-xl leading-relaxed">
+                                Expert Speed Business &amp; Personal Consulting designed to eliminate bottlenecks and help you grow faster — <span class="text-white font-semibold">in business and in life.</span>
+                            </p>
+
+                            <!-- Primary Action Buttons -->
+                            <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                                <button onclick="openBookingModal()"
+                                        class="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-gradient-to-r from-electric-600 to-electric-500 hover:from-blue-500 hover:to-sky-500 text-white font-semibold text-base shadow-glow-blue transition-all duration-300 hover:-translate-y-1">
+                                    <i class="fa-regular fa-calendar-check text-lg"></i>
+                                    <span>Book Appointment</span>
+                                    <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+
+                                <a href="https://wa.me/919284665067?text=Hi%20Mr.%20Ajinkya%2C%20I%20visited%20AI%20Space%20X%20and%20would%20love%20a%20quick%20chat%20about%20consulting!"
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-gradient-to-r from-whatsapp-600 to-whatsapp-500 hover:from-green-500 hover:to-emerald-400 text-white font-semibold text-base shadow-glow-green transition-all duration-300 hover:-translate-y-1">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Chat on WhatsApp</span>
+                                </a>
+                            </div>
+
+                            <!-- Human Social Proof Strip -->
+                            <div class="mt-10 pt-7 border-t border-white/10 flex flex-wrap items-center gap-5">
+                                <div class="flex -space-x-3">
+                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80"
+                                         onerror="this.src='https://placehold.co/100x100/1E3A8A/FFFFFF?text=RO'"
+                                         alt="Business Owner Client" class="w-11 h-11 rounded-full object-cover border-2 border-cosmic-900 shadow-md">
+                                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80"
+                                         onerror="this.src='https://placehold.co/100x100/0284C7/FFFFFF?text=PS'"
+                                         alt="Executive Professional Client" class="w-11 h-11 rounded-full object-cover border-2 border-cosmic-900 shadow-md">
+                                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80"
+                                         onerror="this.src='https://placehold.co/100x100/0369A1/FFFFFF?text=AK'"
+                                         alt="Startup Founder Client" class="w-11 h-11 rounded-full object-cover border-2 border-cosmic-900 shadow-md">
+                                    <div class="w-11 h-11 rounded-full bg-electric-500 border-2 border-cosmic-900 flex items-center justify-center text-xs font-bold text-white shadow-md">
+                                        +500
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-1 text-amber-400 text-sm">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <span class="text-white font-bold ml-1.5">4.9/5</span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-blue-200/80">Trusted by founders, executives &amp; achievers</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Hero Visual: Rocket Launch + Glowing Growth Bars + Human Personal Touch Card -->
+                        <div class="lg:col-span-5 relative flex items-center justify-center">
+                            <div class="relative w-full max-w-md mx-auto">
+                                <!-- Animated Cosmic SVG Scene (Rocket + Ascending Growth Bars + Planet Horizon) -->
+                                <svg viewBox="0 0 460 420" class="w-full h-auto drop-shadow-2xl" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rocket launching with ascending financial growth chart">
+                                    <defs>
+                                        <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.95"/>
+                                            <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.15"/>
+                                        </linearGradient>
+                                        <linearGradient id="arrowGrad" x1="0" y1="1" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#38BDF8"/>
+                                            <stop offset="100%" stop-color="#E0F2FE"/>
+                                        </linearGradient>
+                                        <linearGradient id="rocketBody" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#F8FAFC"/>
+                                            <stop offset="60%" stop-color="#CBD5E1"/>
+                                            <stop offset="100%" stop-color="#64748B"/>
+                                        </linearGradient>
+                                        <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#FEF08A"/>
+                                            <stop offset="45%" stop-color="#FB923C"/>
+                                            <stop offset="100%" stop-color="#EA580C" stop-opacity="0"/>
+                                        </linearGradient>
+                                        <radialGradient id="horizonGlow" cx="50%" cy="100%" r="70%">
+                                            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.5"/>
+                                            <stop offset="100%" stop-color="#040C1E" stop-opacity="0"/>
+                                        </radialGradient>
+                                    </defs>
+
+                                    <!-- Earth Horizon Glow -->
+                                    <ellipse cx="230" cy="395" rx="230" ry="70" fill="url(#horizonGlow)"/>
+                                    <path d="M10 385C120 335 340 335 450 385" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="2"/>
+
+                                    <!-- Glowing Growth Bars -->
+                                    <rect x="200" y="295" width="24" height="65" rx="5" fill="url(#barGrad)" class="chart-bar" style="animation-delay: 0s"/>
+                                    <rect x="236" y="265" width="24" height="95" rx="5" fill="url(#barGrad)" class="chart-bar" style="animation-delay: 0.3s"/>
+                                    <rect x="272" y="232" width="24" height="128" rx="5" fill="url(#barGrad)" class="chart-bar" style="animation-delay: 0.6s"/>
+                                    <rect x="308" y="195" width="24" height="165" rx="5" fill="url(#barGrad)" class="chart-bar" style="animation-delay: 0.9s"/>
+                                    <rect x="344" y="155" width="24" height="205" rx="5" fill="url(#barGrad)" class="chart-bar" style="animation-delay: 1.2s"/>
+                                    <rect x="380" y="112" width="26" height="248" rx="5" fill="url(#barGrad)" class="chart-bar" style="animation-delay: 1.5s"/>
+
+                                    <!-- Ascending Growth Arrow Curve -->
+                                    <path d="M125 320 C 210 285, 315 200, 415 72" stroke="url(#arrowGrad)" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M396 76 L418 68 L414 91" stroke="#E0F2FE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                                    <!-- Orbital Ring -->
+                                    <ellipse cx="220" cy="230" rx="165" ry="52" transform="rotate(-24 220 230)" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+                                    <!-- Animated Rocket Group -->
+                                    <g class="animate-rocket">
+                                        <!-- Exhaust Plume -->
+                                        <path d="M168 205 L118 330 L180 280 L198 220 Z" fill="url(#flameGrad)" class="animate-flame"/>
+                                        <ellipse cx="145" cy="318" rx="45" ry="22" fill="#E0F2FE" fill-opacity="0.22"/>
+                                        <ellipse cx="115" cy="332" rx="34" ry="18" fill="#FFFFFF" fill-opacity="0.25"/>
+
+                                        <!-- Rocket Hull (tilted 24 deg right) -->
+                                        <g transform="translate(215 135) rotate(24)">
+                                            <!-- Fins -->
+                                            <path d="M-24 45 L-42 78 L-16 68 Z" fill="#1E40AF"/>
+                                            <path d="M24 45 L42 78 L16 68 Z" fill="#1E3A8A"/>
+                                            <!-- Main Body -->
+                                            <path d="M0 -72 C24 -38 26 20 20 62 H-20 C-26 20 -24 -38 0 -72 Z" fill="url(#rocketBody)"/>
+                                            <!-- Nose Cone -->
+                                            <path d="M0 -72 C11 -54 17 -35 19 -18 H-19 C-17 -35 -11 -54 0 -72 Z" fill="#0B5ED7"/>
+                                            <!-- Window -->
+                                            <circle cx="0" cy="4" r="11" fill="#071738" stroke="#38BDF8" stroke-width="3"/>
+                                            <circle cx="-3" cy="1" r="3.5" fill="#BAE6FD" fill-opacity="0.8"/>
+                                            <!-- Thruster -->
+                                            <path d="M-13 62 H13 L17 74 H-17 Z" fill="#334155"/>
+                                        </g>
+                                    </g>
+                                </svg>
+
+                                <!-- Floating Personal Touch Glass Card (Consultant Snapshot) -->
+                                <div class="absolute -bottom-2 left-2 sm:left-4 right-2 sm:right-auto bg-white/95 backdrop-blur-md rounded-2xl p-3.5 shadow-2xl border border-white/40 flex items-center gap-3.5 max-w-xs">
+                                    <div class="relative flex-shrink-0">
+                                        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=180&q=80"
+                                             onerror="this.src='https://placehold.co/120x120/071738/FFFFFF?text=AT'"
+                                             alt="Mr. Ajinkya D Tambe - Lead Consultant"
+                                             class="w-13 h-13 w-12 h-12 rounded-xl object-cover shadow-sm">
+                                        <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-whatsapp-500 border-2 border-white rounded-full"></span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-semibold text-electric-600 uppercase tracking-wider">Lead Strategist</p>
+                                        <p class="text-sm font-bold text-cosmic-900 leading-tight">Mr. Ajinkya D Tambe</p>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">Available for Virtual Sessions</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KEY STATS STRIP -->
+            <div class="bg-ice-50 border-y border-ice-200/70">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                        <div class="reveal p-3">
+                            <p class="font-display font-extrabold text-3xl sm:text-4xl text-cosmic-900 counter" data-target="500" data-suffix="+">500+</p>
+                            <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Speed Sessions Delivered</p>
+                        </div>
+                        <div class="reveal p-3">
+                            <p class="font-display font-extrabold text-3xl sm:text-4xl text-electric-600 counter" data-target="98" data-suffix="%">98%</p>
+                            <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Client Clarity &amp; Satisfaction</p>
+                        </div>
+                        <div class="reveal p-3">
+                            <p class="font-display font-extrabold text-3xl sm:text-4xl text-cosmic-900 counter" data-target="3" data-suffix="x">3x</p>
+                            <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Faster Decision Velocity</p>
+                        </div>
+                        <div class="reveal p-3">
+                            <p class="font-display font-extrabold text-3xl sm:text-4xl text-electric-600">100%</p>
+                            <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Virtual Office Flexibility</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OUR SERVICES PREVIEW (Matching Reference Structure + Rich Human Visuals) -->
+            <div class="py-16 sm:py-24 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Section Header with Decorative Lines -->
+                    <div class="text-center max-w-2xl mx-auto reveal">
+                        <div class="flex items-center justify-center gap-4">
+                            <div class="section-line w-14 sm:w-24"></div>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cosmic-900">Our Services</h2>
+                            <div class="section-line-right w-14 sm:w-24"></div>
+                        </div>
+                        <p class="mt-3 text-slate-600 text-base sm:text-lg font-medium">
+                            Tailored <span class="font-editorial italic text-electric-600 font-semibold">Speed Consulting</span> for Your Unique Goals
+                        </p>
+                    </div>
+
+                    <!-- Two Prominent Service Cards -->
+                    <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Service 1: Speed Business Consulting -->
+                        <div class="reveal group bg-ice-50 hover:bg-white rounded-3xl p-6 sm:p-8 border border-ice-200/80 shadow-soft hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                            <div>
+                                <!-- Human Image Header -->
+                                <div class="relative h-52 rounded-2xl overflow-hidden mb-6">
+                                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80"
+                                         onerror="this.src='https://placehold.co/800x450/071738/FFFFFF?text=Speed+Business+Consulting'"
+                                         alt="Business leaders collaborating in a strategy session"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-cosmic-950/75 via-transparent to-transparent"></div>
+                                    <div class="absolute bottom-4 left-4 flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-full bg-cosmic-800 border-2 border-white/80 text-white flex items-center justify-center shadow-lg">
+                                            <i class="fa-solid fa-chart-line text-lg"></i>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold">For Founders &amp; Businesses</span>
+                                    </div>
+                                </div>
+
+                                <h3 class="font-display font-bold text-2xl text-cosmic-900 group-hover:text-electric-600 transition-colors">
+                                    Speed Business Consulting
+                                </h3>
+                                <p class="mt-3 text-slate-600 leading-relaxed">
+                                    Accelerate your business growth with strategic insights, AI-assisted workflows, and laser-focused actionable solutions delivered without months of delay.
+                                </p>
+                                <ul class="mt-5 space-y-2 text-sm text-slate-700">
+                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-electric-500"></i> Rapid bottleneck diagnosis &amp; revenue scaling</li>
+                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-electric-500"></i> Smart operations &amp; modern AI adoption roadmap</li>
+                                </ul>
+                            </div>
+
+                            <div class="mt-7 pt-5 border-t border-ice-200/70 flex items-center justify-between">
+                                <a href="#services" onclick="navigateTo('services', event)" class="inline-flex items-center gap-2 font-semibold text-electric-600 hover:text-cosmic-900 transition-colors">
+                                    <span>Learn More</span>
+                                    <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                                </a>
+                                <button onclick="openBookingModal('Speed Business Consulting')" class="text-xs font-semibold px-4 py-2 rounded-full bg-white text-cosmic-900 border border-slate-200 hover:border-electric-500 hover:text-electric-600 transition-colors">
+                                    Book Session
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Service 2: Speed Personal Consulting -->
+                        <div class="reveal group bg-ice-50 hover:bg-white rounded-3xl p-6 sm:p-8 border border-ice-200/80 shadow-soft hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between">
+                            <div>
+                                <!-- Human Image Header -->
+                                <div class="relative h-52 rounded-2xl overflow-hidden mb-6">
+                                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=80"
+                                         onerror="this.src='https://placehold.co/800x450/0B5ED7/FFFFFF?text=Speed+Personal+Consulting'"
+                                         alt="Confident smiling professional during personal coaching"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-cosmic-950/75 via-transparent to-transparent"></div>
+                                    <div class="absolute bottom-4 left-4 flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-full bg-cosmic-800 border-2 border-white/80 text-white flex items-center justify-center shadow-lg">
+                                            <i class="fa-solid fa-user-tie text-lg"></i>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold">For Professionals &amp; Achievers</span>
+                                    </div>
+                                </div>
+
+                                <h3 class="font-display font-bold text-2xl text-cosmic-900 group-hover:text-electric-600 transition-colors">
+                                    Speed Personal Consulting
+                                </h3>
+                                <p class="mt-3 text-slate-600 leading-relaxed">
+                                    Unlock your full personal potential with personalized 1-on-1 guidance, career clarity, peak productivity frameworks, and compassionate expert advice.
+                                </p>
+                                <ul class="mt-5 space-y-2 text-sm text-slate-700">
+                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-electric-500"></i> Career breakthrough &amp; executive decision coaching</li>
+                                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-electric-500"></i> High-impact goal setting &amp; personal momentum plan</li>
+                                </ul>
+                            </div>
+
+                            <div class="mt-7 pt-5 border-t border-ice-200/70 flex items-center justify-between">
+                                <a href="#services" onclick="navigateTo('services', event)" class="inline-flex items-center gap-2 font-semibold text-electric-600 hover:text-cosmic-900 transition-colors">
+                                    <span>Learn More</span>
+                                    <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                                </a>
+                                <button onclick="openBookingModal('Speed Personal Consulting')" class="text-xs font-semibold px-4 py-2 rounded-full bg-white text-cosmic-900 border border-slate-200 hover:border-electric-500 hover:text-electric-600 transition-colors">
+                                    Book Session
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABOUT US PREVIEW (Human Consultation + "Dream Big, Grow Faster" Motif) -->
+            <div class="py-16 sm:py-24 bg-gradient-to-b from-ice-50/70 to-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                        <!-- Left Visual with Human Personal Touch -->
+                        <div class="lg:col-span-6 reveal relative">
+                            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80"
+                                     onerror="this.src='https://placehold.co/900x650/071738/FFFFFF?text=Dream+Big+Grow+Faster'"
+                                     alt="Warm one-on-one strategic consulting conversation"
+                                     class="w-full h-[340px] sm:h-[420px] object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-tr from-cosmic-950/60 via-transparent to-transparent"></div>
+                                <!-- Reference Image Signature Badge -->
+                                <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-cosmic-900/90 backdrop-blur-md text-white px-6 py-4 rounded-2xl border border-sky-400/30 shadow-xl">
+                                    <p class="font-editorial italic text-sky-300 text-lg leading-tight">Dream Big,</p>
+                                    <p class="font-display font-bold text-2xl tracking-tight">Grow Faster.</p>
+                                </div>
+                            </div>
+
+                            <!-- Decorative Floating Accent Pill -->
+                            <div class="hidden sm:flex items-center gap-3 absolute -top-5 -right-5 bg-white rounded-2xl px-5 py-3.5 shadow-xl border border-ice-200">
+                                <div class="w-10 h-10 rounded-full bg-blue-50 text-electric-600 flex items-center justify-center">
+                                    <i class="fa-solid fa-bolt text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-medium">Consulting Philosophy</p>
+                                    <p class="text-sm font-bold text-cosmic-900">Action Over Endless Theory</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Copy -->
+                        <div class="lg:col-span-6 reveal">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-0.5 bg-electric-500 rounded-full"></div>
+                                <span class="text-sm font-bold uppercase tracking-widest text-electric-600">About Us</span>
+                            </div>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cosmic-900 leading-tight">
+                                Smart Strategies, Human Warmth &amp; <span class="font-editorial italic text-electric-600">Rapid Execution</span>
+                            </h2>
+                            <p class="mt-5 text-slate-600 text-base sm:text-lg leading-relaxed">
+                                At <strong>AI Space X</strong>, founded by <strong>Mr. Ajinkya D Tambe</strong>, we believe in the power of smart strategies, innovative ideas, and empathetic human guidance. Our mission is to help individuals and businesses grow faster, smarter, and stronger.
+                            </p>
+                            <p class="mt-4 text-slate-600 text-base leading-relaxed">
+                                Operating from our modern <strong>Virtual Office</strong>, we eliminate geographical barriers and wasted hours—focusing purely on speed, quality, and real-world outcomes so you always have a trusted consulting partner by your side.
+                            </p>
+
+                            <div class="mt-7 grid grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-ice-50 border border-ice-200/70">
+                                    <i class="fa-solid fa-gauge-high text-electric-600 text-xl mb-2"></i>
+                                    <h4 class="font-display font-bold text-cosmic-900">Speed-First Approach</h4>
+                                    <p class="text-xs text-slate-600 mt-1">Clear roadmaps in hours, not months.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-ice-50 border border-ice-200/70">
+                                    <i class="fa-solid fa-handshake-angle text-electric-600 text-xl mb-2"></i>
+                                    <h4 class="font-display font-bold text-cosmic-900">Personal Touch</h4>
+                                    <p class="text-xs text-slate-600 mt-1">Direct 1-on-1 attention tailored to you.</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-8">
+                                <a href="#about" onclick="navigateTo('about', event)"
+                                   class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-electric-600 to-electric-500 hover:from-cosmic-800 hover:to-electric-600 text-white font-semibold shadow-glow-blue transition-all duration-300 hover:-translate-y-0.5">
+                                    <span>Know More</span>
+                                    <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASE STUDIES / REVIEWS PREVIEW (Matching Reference 3-Card Layout with Real Human Portraits) -->
+            <div class="py-16 sm:py-24 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto reveal">
+                        <div class="flex items-center justify-center gap-4">
+                            <div class="section-line w-12 sm:w-24"></div>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cosmic-900">Case Studies / Reviews</h2>
+                            <div class="section-line-right w-12 sm:w-24"></div>
+                        </div>
+                        <p class="mt-3 text-slate-600 text-base sm:text-lg font-medium">
+                            Real Results. <span class="font-editorial italic text-electric-600 font-semibold">Happy Clients.</span>
+                        </p>
+                    </div>
+
+                    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-7">
+                        <!-- Review Card 1 -->
+                        <div class="reveal bg-ice-50 hover:bg-white rounded-3xl p-6 border border-ice-200/80 shadow-soft hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-4 mb-5">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+                                         onerror="this.src='https://placehold.co/150x150/071738/FFFFFF?text=RM'"
+                                         alt="Rajesh Mehta - Business Owner"
+                                         class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-md flex-shrink-0">
+                                    <div>
+                                        <div class="flex text-amber-400 text-xs gap-0.5 mb-1">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <h4 class="font-display font-bold text-cosmic-900 text-base">Rajesh Mehta</h4>
+                                        <p class="text-xs font-semibold text-electric-600">Business Owner</p>
+                                    </div>
+                                </div>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic">
+                                    “AI Space X helped us streamline our business strategy and achieve faster growth within weeks. Mr. Ajinkya's speed consulting saved us months of trial and error. Highly recommended!”
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-ice-200/70 flex items-center justify-between text-xs font-semibold text-slate-500">
+                                <span><i class="fa-solid fa-arrow-trend-up text-whatsapp-600 mr-1"></i> +42% Growth in Q1</span>
+                                <span>Verified Client</span>
+                            </div>
+                        </div>
+
+                        <!-- Review Card 2 -->
+                        <div class="reveal bg-ice-50 hover:bg-white rounded-3xl p-6 border border-ice-200/80 shadow-soft hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-4 mb-5">
+                                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80"
+                                         onerror="this.src='https://placehold.co/150x150/0B5ED7/FFFFFF?text=NP'"
+                                         alt="Neha Kulkarni - Corporate Professional"
+                                         class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-md flex-shrink-0">
+                                    <div>
+                                        <div class="flex text-amber-400 text-xs gap-0.5 mb-1">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <h4 class="font-display font-bold text-cosmic-900 text-base">Neha Kulkarni</h4>
+                                        <p class="text-xs font-semibold text-electric-600">Senior Professional</p>
+                                    </div>
+                                </div>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic">
+                                    “Personal consulting from AI Space X was a complete game-changer for my career and life goals. Every single session ended with crystal-clear next steps I could act on immediately.”
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-ice-200/70 flex items-center justify-between text-xs font-semibold text-slate-500">
+                                <span><i class="fa-solid fa-award text-electric-600 mr-1"></i> Leadership Promotion</span>
+                                <span>Verified Client</span>
+                            </div>
+                        </div>
+
+                        <!-- Review Card 3 -->
+                        <div class="reveal bg-ice-50 hover:bg-white rounded-3xl p-6 border border-ice-200/80 shadow-soft hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-4 mb-5">
+                                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"
+                                         onerror="this.src='https://placehold.co/150x150/0369A1/FFFFFF?text=VS'"
+                                         alt="Vikram Deshmukh - Entrepreneur"
+                                         class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-md flex-shrink-0">
+                                    <div>
+                                        <div class="flex text-amber-400 text-xs gap-0.5 mb-1">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <h4 class="font-display font-bold text-cosmic-900 text-base">Vikram Deshmukh</h4>
+                                        <p class="text-xs font-semibold text-electric-600">Tech Entrepreneur</p>
+                                    </div>
+                                </div>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic">
+                                    “Their strategic insights and rapid support are truly exceptional. We automated key bottlenecks and doubled our client onboarding speed. We're seeing real, measurable results!”
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-ice-200/70 flex items-center justify-between text-xs font-semibold text-slate-500">
+                                <span><i class="fa-solid fa-rocket text-electric-600 mr-1"></i> 2x Onboarding Speed</span>
+                                <span>Verified Client</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 text-center">
+                        <a href="#case-studies" onclick="navigateTo('case-studies', event)" class="inline-flex items-center gap-2 font-semibold text-electric-600 hover:text-cosmic-900 transition-colors">
+                            <span>Explore Full Case Studies &amp; Stories</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LET'S GROW TOGETHER CTA BANNER (Directly Inspired by Reference Banner) -->
+            <div class="pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-7xl mx-auto">
+                    <div class="reveal relative overflow-hidden rounded-3xl hero-cosmic-bg px-7 py-10 sm:px-12 sm:py-14 shadow-2xl border border-blue-500/20">
+                        <div class="absolute inset-0 starfield opacity-70 pointer-events-none"></div>
+                        <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                            <div class="max-w-xl">
+                                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                                    Let’s Grow <span class="font-editorial italic text-sky-300">Together</span>
+                                </h2>
+                                <p class="mt-2.5 text-blue-100/90 text-base sm:text-lg">
+                                    Book a rapid 1-on-1 appointment with Mr. Ajinkya D Tambe or chat directly with us on WhatsApp for quick support.
+                                </p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full lg:w-auto">
+                                <button onclick="openBookingModal()"
+                                        class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-electric-600 to-electric-500 hover:from-blue-500 hover:to-sky-500 text-white font-semibold shadow-glow-blue transition-all hover:-translate-y-0.5 whitespace-nowrap">
+                                    <i class="fa-regular fa-calendar-check"></i>
+                                    <span>Book Appointment</span>
+                                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                                </button>
+                                <a href="https://wa.me/919284665067?text=Hello%20Mr.%20Ajinkya%2C%20I%20would%20like%20to%20start%20my%20growth%20journey%20with%20AI%20Space%20X!"
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-whatsapp-600 to-whatsapp-500 hover:from-green-500 hover:to-emerald-400 text-white font-semibold shadow-glow-green transition-all hover:-translate-y-0.5 whitespace-nowrap">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Chat on WhatsApp</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PAGE 2: ABOUT US                                                    -->
+        <!-- =================================================================== -->
+        <section id="page-about" class="page-view">
+            <!-- Subpage Header Banner -->
+            <div class="hero-cosmic-bg relative overflow-hidden py-16 sm:py-20">
+                <div class="absolute inset-0 starfield pointer-events-none"></div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-sky-300 text-xs font-semibold tracking-wider uppercase mb-4">Our Story &amp; Leadership</span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white">
+                        About <span class="font-editorial italic text-sky-300">AI Space X</span>
+                    </h1>
+                    <p class="mt-4 text-blue-100/90 max-w-2xl mx-auto text-base sm:text-lg">
+                        Blending high-velocity strategic frameworks with authentic human connection to turn ambitious visions into measurable progress.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Founder Spotlight: Mr. Ajinkya D Tambe -->
+            <div class="py-16 sm:py-24 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-5">
+                            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-ice-50">
+                                <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=900&q=80"
+                                     onerror="this.src='https://placehold.co/700x820/071738/FFFFFF?text=Mr.+Ajinkya+D+Tambe'"
+                                     alt="Mr. Ajinkya D Tambe - Founder & Principal Consultant at AI Space X"
+                                     class="w-full h-[420px] sm:h-[480px] object-cover object-top">
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-cosmic-950/90 via-cosmic-950/50 to-transparent p-6 text-white">
+                                    <p class="font-display font-bold text-2xl">Mr. Ajinkya D Tambe</p>
+                                    <p class="text-sky-300 text-sm font-medium">Founder &amp; Lead Speed Consultant</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7">
+                            <span class="text-sm font-bold uppercase tracking-widest text-electric-600">Meet Your Consultant</span>
+                            <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-cosmic-900">
+                                Clarity at the Speed of <span class="font-editorial italic text-electric-600">Modern Ambition</span>
+                            </h2>
+                            <p class="mt-5 text-slate-600 leading-relaxed text-base sm:text-lg">
+                                Traditional consulting often takes weeks of discovery decks before offering a single actionable step. <strong>Mr. Ajinkya D Tambe</strong> founded <strong>AI Space X</strong> to flip that script entirely.
+                            </p>
+                            <p class="mt-4 text-slate-600 leading-relaxed">
+                                Whether you are a business owner looking to scale revenues and modernize workflows, or an ambitious individual navigating pivotal career and personal decisions, our Speed Consulting methodology gets straight to the heart of what matters—giving you clarity, confidence, and a concrete action blueprint in record time.
+                            </p>
+
+                            <blockquote class="mt-6 p-6 rounded-2xl bg-ice-50 border-l-4 border-electric-600 italic text-cosmic-900 font-editorial text-lg sm:text-xl">
+                                “Momentum is built the moment confusion turns into a clear, executable next step. My job is to get you there faster.”
+                            </blockquote>
+
+                            <div class="mt-8 flex flex-wrap gap-4">
+                                <button onclick="openBookingModal()" class="px-7 py-3.5 rounded-full bg-cosmic-900 hover:bg-electric-600 text-white font-semibold transition-colors shadow-md inline-flex items-center gap-2">
+                                    <i class="fa-regular fa-calendar-check"></i> Schedule with Mr. Ajinkya
+                                </button>
+                                <a href="https://wa.me/919284665067?text=Hello%20Mr.%20Ajinkya%2C%20I%20would%20love%20to%20connect%20regarding%20AI%20Space%20X." target="_blank" rel="noopener noreferrer"
+                                   class="px-7 py-3.5 rounded-full bg-green-50 text-whatsapp-600 hover:bg-whatsapp-500 hover:text-white font-semibold transition-colors inline-flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i> Direct WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Our 3-Step Speed Framework -->
+            <div class="py-16 sm:py-20 bg-ice-50 border-y border-ice-200/70">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto">
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cosmic-900">
+                            The <span class="text-electric-600">Consult. Accelerate. Grow.</span> Method
+                        </h2>
+                        <p class="mt-3 text-slate-600">How every AI Space X virtual session transforms complexity into momentum.</p>
+                    </div>
+
+                    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-3xl p-8 shadow-soft border border-ice-200/70 relative">
+                            <span class="font-display font-extrabold text-5xl text-ice-200 absolute top-6 right-7">01</span>
+                            <div class="w-14 h-14 rounded-2xl bg-blue-50 text-electric-600 flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-cosmic-900">Rapid Diagnosis</h3>
+                            <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                                We cut through the noise within the first 15 minutes to identify the highest-leverage bottleneck holding back your business or personal goals.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-8 shadow-soft border border-ice-200/70 relative">
+                            <span class="font-display font-extrabold text-5xl text-ice-200 absolute top-6 right-7">02</span>
+                            <div class="w-14 h-14 rounded-2xl bg-blue-50 text-electric-600 flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-compass-drafting"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-cosmic-900">Precision Strategy</h3>
+                            <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                                Together, we co-create a tailored, practical roadmap blending proven business principles, AI efficiency tools, and realistic milestones.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-8 shadow-soft border border-ice-200/70 relative">
+                            <span class="font-display font-extrabold text-5xl text-ice-200 absolute top-6 right-7">03</span>
+                            <div class="w-14 h-14 rounded-2xl bg-blue-50 text-electric-600 flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-cosmic-900">Accelerated Growth</h3>
+                            <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                                Walk away with immediate next steps and quick-check WhatsApp guidance so your momentum translates into lasting results.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Human Touch Virtual Office Banner -->
+            <div class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="rounded-3xl bg-ice-50 border border-ice-200 p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-electric-600 bg-white px-3 py-1 rounded-full shadow-sm">
+                                <i class="fa-solid fa-globe"></i> Virtual Office Advantage
+                            </span>
+                            <h3 class="mt-4 font-display font-extrabold text-2xl sm:text-3xl text-cosmic-900">
+                                Accessible Wherever You Are — Zero Commute, Pure Focus
+                            </h3>
+                            <p class="mt-3 text-slate-600 leading-relaxed">
+                                Our Virtual Office model lets you connect securely from your desk, boardroom, or home via Video Call or WhatsApp. You save hours of travel and gain instant access to executive-level strategy on your schedule.
+                            </p>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.src='https://placehold.co/800x500/0B5ED7/FFFFFF?text=Virtual+Consulting+Session'"
+                                 alt="Friendly professional smiling on a virtual consultation call"
+                                 class="w-full h-64 object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PAGE 3: SERVICES                                                    -->
+        <!-- =================================================================== -->
+        <section id="page-services" class="page-view">
+            <!-- Subpage Header Banner -->
+            <div class="hero-cosmic-bg relative overflow-hidden py-16 sm:py-20">
+                <div class="absolute inset-0 starfield pointer-events-none"></div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-sky-300 text-xs font-semibold tracking-wider uppercase mb-4">Tailored Consulting Solutions</span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white">
+                        Our <span class="font-editorial italic text-sky-300">Speed Consulting</span> Services
+                    </h1>
+                    <p class="mt-4 text-blue-100/90 max-w-2xl mx-auto text-base sm:text-lg">
+                        Focused, high-impact advisory built for modern entrepreneurs, organizations, and growth-minded individuals.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Deep Dive Service 1: Speed Business Consulting -->
+            <div class="py-16 sm:py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-ice-50/70 rounded-3xl p-6 sm:p-10 border border-ice-200/80 shadow-soft">
+                        <div class="lg:col-span-5">
+                            <div class="relative rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80"
+                                     onerror="this.src='https://placehold.co/800x600/071738/FFFFFF?text=Speed+Business+Consulting'"
+                                     alt="Team discussing rapid business growth roadmap"
+                                     class="w-full h-72 sm:h-80 object-cover">
+                                <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-cosmic-900/90 text-white text-xs font-semibold">
+                                    <i class="fa-solid fa-briefcase text-sky-400 mr-1.5"></i> Business Track
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7">
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-cosmic-900">
+                                1. Speed Business Consulting
+                            </h2>
+                            <p class="mt-3 text-slate-600 leading-relaxed">
+                                Designed for founders, SMEs, and decision-makers who need decisive answers right now. We uncover growth levers, sharpen your market positioning, and integrate smart AI productivity systems so your business scales smoothly.
+                            </p>
+                            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-100">
+                                    <i class="fa-solid fa-check-double text-electric-600 mt-1"></i>
+                                    <div>
+                                        <p class="font-semibold text-sm text-cosmic-900">Growth &amp; Revenue Audits</p>
+                                        <p class="text-xs text-slate-500">Spot quick-win profit leaks and pricing opportunities.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-100">
+                                    <i class="fa-solid fa-check-double text-electric-600 mt-1"></i>
+                                    <div>
+                                        <p class="font-semibold text-sm text-cosmic-900">AI &amp; Workflow Automation</p>
+                                        <p class="text-xs text-slate-500">Save team hours with practical, modern tool stacks.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-100">
+                                    <i class="fa-solid fa-check-double text-electric-600 mt-1"></i>
+                                    <div>
+                                        <p class="font-semibold text-sm text-cosmic-900">Go-To-Market Sprint</p>
+                                        <p class="text-xs text-slate-500">Sharpen your offer, messaging, and lead funnel.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-100">
+                                    <i class="fa-solid fa-check-double text-electric-600 mt-1"></i>
+                                    <div>
+                                        <p class="font-semibold text-sm text-cosmic-900">Executive Decision Clarity</p>
+                                        <p class="text-xs text-slate-500">Unbiased second opinion for high-stakes moves.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-7 flex flex-wrap gap-3">
+                                <button onclick="openBookingModal('Speed Business Consulting')" class="px-6 py-3 rounded-full bg-electric-600 hover:bg-cosmic-900 text-white text-sm font-semibold shadow-md transition-colors inline-flex items-center gap-2">
+                                    <i class="fa-regular fa-calendar-check"></i> Book Business Session
+                                </button>
+                                <a href="https://wa.me/919284665067?text=Hi%20Mr.%20Ajinkya%2C%20I%20am%20interested%20in%20Speed%20Business%20Consulting." target="_blank" rel="noopener noreferrer"
+                                   class="px-6 py-3 rounded-full bg-white border border-whatsapp-500 text-whatsapp-600 hover:bg-whatsapp-500 hover:text-white text-sm font-semibold transition-colors inline-flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Ask on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deep Dive Service 2: Speed Personal Consulting -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-ice-50/70 rounded-3xl p-6 sm:p-10 border border-ice-200/80 shadow-soft">
+                        <div class="lg:col-span-7 order-2 lg:order-1">
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-cosmic-900">
+                                2. Speed Personal Consulting
+                            </h2>
+                            <p class="mt-3 text-slate-600 leading-relaxed">
+                                Personalized, confidential 1-on-1 mentoring designed to help you break through hesitation, level up your career, master your time, and build a fulfilling personal trajectory with clarity and speed.
+                            </p>
+                            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-100">
+                                    <i class="fa-solid fa-check-double text-electric-600 mt-1"></i>
+                                    <div>
+                                        <p class="font-semibold text-sm text-cosmic-900">Career Acceleration</p>
+                                        <p class="text-xs text-slate-500">Strategic transitions, promotions, and personal branding.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-100">
+                                    <i class="fa-solid fa-check-double text-electric-600 mt-1"></i>
+                                    <div>
+                                        <p class="font-semibold text-sm text-cosmic-900">Life &amp; Goal Blueprint</p>
+                                        <p class="text-xs text-slate-500">Turn scattered ambitions into a calm 90-day plan.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-100">
+                                    <i class="fa-solid fa-check-double text-electric-600 mt-1"></i>
+                                    <div>
+                                        <p class="font-semibold text-sm text-cosmic-900">Focus &amp; Productivity Systems</p>
+                                        <p class="text-xs text-slate-500">Overcome overwhelm with realistic daily habits.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-100">
+                                    <i class="fa-solid fa-check-double text-electric-600 mt-1"></i>
+                                    <div>
+                                        <p class="font-semibold text-sm text-cosmic-900">Confidence &amp; Decisions</p>
+                                        <p class="text-xs text-slate-500">Structured guidance for major life crossroads.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-7 flex flex-wrap gap-3">
+                                <button onclick="openBookingModal('Speed Personal Consulting')" class="px-6 py-3 rounded-full bg-electric-600 hover:bg-cosmic-900 text-white text-sm font-semibold shadow-md transition-colors inline-flex items-center gap-2">
+                                    <i class="fa-regular fa-calendar-check"></i> Book Personal Session
+                                </button>
+                                <a href="https://wa.me/919284665067?text=Hi%20Mr.%20Ajinkya%2C%20I%20am%20interested%20in%20Speed%20Personal%20Consulting." target="_blank" rel="noopener noreferrer"
+                                   class="px-6 py-3 rounded-full bg-white border border-whatsapp-500 text-whatsapp-600 hover:bg-whatsapp-500 hover:text-white text-sm font-semibold transition-colors inline-flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Ask on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 order-1 lg:order-2">
+                            <div class="relative rounded-2xl overflow-hidden shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+                                     onerror="this.src='https://placehold.co/800x600/0B5ED7/FFFFFF?text=Speed+Personal+Consulting'"
+                                     alt="Personal consulting mentor smiling with client"
+                                     class="w-full h-72 sm:h-80 object-cover">
+                                <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-electric-600/95 text-white text-xs font-semibold">
+                                    <i class="fa-solid fa-user-check text-sky-200 mr-1.5"></i> Personal Track
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive FAQ Accordion -->
+            <div class="py-16 bg-ice-50 border-t border-ice-200/70">
+                <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-10">
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-cosmic-900">Frequently Asked Questions</h2>
+                        <p class="mt-2 text-slate-600 text-sm sm:text-base">Everything you need to know before your first Speed Consulting session.</p>
+                    </div>
+                    <div class="space-y-3" id="faqContainer">
+                        <div class="faq-item bg-white rounded-2xl border border-ice-200 overflow-hidden shadow-sm">
+                            <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-cosmic-900 hover:text-electric-600 transition-colors">
+                                <span>How does a Virtual Office consultation work?</span>
+                                <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                                Once you book an appointment or confirm on WhatsApp, you receive a private Google Meet / Zoom / WhatsApp Video link. Every session is 100% confidential, punctual, and structured so you walk away with written action points immediately.
+                            </div>
+                        </div>
+                        <div class="faq-item bg-white rounded-2xl border border-ice-200 overflow-hidden shadow-sm">
+                            <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-cosmic-900 hover:text-electric-600 transition-colors">
+                                <span>What makes "Speed Consulting" different from regular consulting?</span>
+                                <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                                Instead of long, drawn-out retainer contracts with slow deliverables, AI Space X compresses discovery and strategy into high-intensity sessions powered by proven frameworks—giving you clarity and executable next steps on Day 1.
+                            </div>
+                        </div>
+                        <div class="faq-item bg-white rounded-2xl border border-ice-200 overflow-hidden shadow-sm">
+                            <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-cosmic-900 hover:text-electric-600 transition-colors">
+                                <span>Can I discuss both business and personal challenges?</span>
+                                <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                                Absolutely! Many founders and professionals blend both tracks because personal clarity directly accelerates business growth. Simply select your primary focus when booking, and Mr. Ajinkya D Tambe will customize the session around you.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PAGE 4: CASE STUDIES & REVIEWS                                      -->
+        <!-- =================================================================== -->
+        <section id="page-case-studies" class="page-view">
+            <!-- Subpage Header Banner -->
+            <div class="hero-cosmic-bg relative overflow-hidden py-16 sm:py-20">
+                <div class="absolute inset-0 starfield pointer-events-none"></div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-sky-300 text-xs font-semibold tracking-wider uppercase mb-4">Proven Impact</span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white">
+                        Case Studies &amp; <span class="font-editorial italic text-sky-300">Client Reviews</span>
+                    </h1>
+                    <p class="mt-4 text-blue-100/90 max-w-2xl mx-auto text-base sm:text-lg">
+                        Discover how Speed Business and Personal Consulting delivered transformative breakthroughs for our clients.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Filter Tabs + Case Study Cards -->
+            <div class="py-16 sm:py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Category Filter Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+                        <button onclick="filterCaseStudies('all', this)" class="cs-filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-cosmic-900 text-white shadow-md transition-all">
+                            All Stories
+                        </button>
+                        <button onclick="filterCaseStudies('business', this)" class="cs-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-ice-50 text-slate-700 hover:bg-ice-100 transition-all">
+                            Speed Business Consulting
+                        </button>
+                        <button onclick="filterCaseStudies('personal', this)" class="cs-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-ice-50 text-slate-700 hover:bg-ice-100 transition-all">
+                            Speed Personal Consulting
+                        </button>
+                    </div>
+
+                    <!-- Case Study Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="caseStudiesGrid">
+                        <!-- Case Study 1 -->
+                        <article class="cs-card bg-ice-50 rounded-3xl overflow-hidden border border-ice-200/80 shadow-soft hover:shadow-card-hover transition-all duration-300 flex flex-col" data-category="business">
+                            <div class="relative h-52">
+                                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.src='https://placehold.co/700x450/071738/FFFFFF?text=Business+Scale+Case'"
+                                     alt="Growing startup team celebrating milestone"
+                                     class="w-full h-full object-cover">
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cosmic-900/90 text-white text-xs font-semibold">Business Consulting</span>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="inline-flex items-center gap-1.5 text-xs font-bold text-whatsapp-600 bg-green-50 px-3 py-1 rounded-full mb-3">
+                                        <i class="fa-solid fa-arrow-trend-up"></i> +65% Monthly Revenue in 60 Days
+                                    </div>
+                                    <h3 class="font-display font-bold text-xl text-cosmic-900">Restructuring a Stagnant Digital Agency</h3>
+                                    <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                        <strong>Challenge:</strong> Founder was stuck in daily operations with flat margins.<br>
+                                        <strong>Solution:</strong> 2 Speed Business sessions redesigned pricing tiers and introduced AI client onboarding workflows.
+                                    </p>
+                                </div>
+                                <div class="mt-5 pt-4 border-t border-ice-200 flex items-center gap-3">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+                                         onerror="this.src='https://placehold.co/80x80/071738/FFFFFF?text=RM'"
+                                         alt="Rajesh Mehta" class="w-10 h-10 rounded-full object-cover">
+                                    <div>
+                                        <p class="text-xs font-bold text-cosmic-900">Rajesh Mehta</p>
+                                        <p class="text-[11px] text-slate-500">Agency Founder, Pune</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Case Study 2 -->
+                        <article class="cs-card bg-ice-50 rounded-3xl overflow-hidden border border-ice-200/80 shadow-soft hover:shadow-card-hover transition-all duration-300 flex flex-col" data-category="personal">
+                            <div class="relative h-52">
+                                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.src='https://placehold.co/700x450/0B5ED7/FFFFFF?text=Career+Breakthrough'"
+                                     alt="Confident woman executive smiling"
+                                     class="w-full h-full object-cover">
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-electric-600 text-white text-xs font-semibold">Personal Consulting</span>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="inline-flex items-center gap-1.5 text-xs font-bold text-electric-600 bg-blue-50 px-3 py-1 rounded-full mb-3">
+                                        <i class="fa-solid fa-star"></i> Promoted to Senior Director in 90 Days
+                                    </div>
+                                    <h3 class="font-display font-bold text-xl text-cosmic-900">Executive Clarity &amp; Career Pivot</h3>
+                                    <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                        <strong>Challenge:</strong> High-performing manager felt burnt out and overlooked for leadership.<br>
+                                        <strong>Solution:</strong> Built a focused visibility plan, negotiation script, and calm weekly execution rhythm.
+                                    </p>
+                                </div>
+                                <div class="mt-5 pt-4 border-t border-ice-200 flex items-center gap-3">
+                                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80"
+                                         onerror="this.src='https://placehold.co/80x80/0B5ED7/FFFFFF?text=NK'"
+                                         alt="Neha Kulkarni" class="w-10 h-10 rounded-full object-cover">
+                                    <div>
+                                        <p class="text-xs font-bold text-cosmic-900">Neha Kulkarni</p>
+                                        <p class="text-[11px] text-slate-500">Corporate Leader, Mumbai</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Case Study 3 -->
+                        <article class="cs-card bg-ice-50 rounded-3xl overflow-hidden border border-ice-200/80 shadow-soft hover:shadow-card-hover transition-all duration-300 flex flex-col" data-category="business">
+                            <div class="relative h-52">
+                                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.src='https://placehold.co/700x450/0369A1/FFFFFF?text=Startup+Acceleration'"
+                                     alt="Entrepreneurs working with analytics dashboards"
+                                     class="w-full h-full object-cover">
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cosmic-900/90 text-white text-xs font-semibold">Business Consulting</span>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="inline-flex items-center gap-1.5 text-xs font-bold text-whatsapp-600 bg-green-50 px-3 py-1 rounded-full mb-3">
+                                        <i class="fa-solid fa-bolt"></i> 18 Hours/Week Saved via AI Systems
+                                    </div>
+                                    <h3 class="font-display font-bold text-xl text-cosmic-900">Scaling an E-Commerce Brand Faster</h3>
+                                    <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                        <strong>Challenge:</strong> Slow customer support and disorganized marketing decisions.<br>
+                                        <strong>Solution:</strong> Deployed streamlined reporting and rapid campaign sprints, doubling repeat orders.
+                                    </p>
+                                </div>
+                                <div class="mt-5 pt-4 border-t border-ice-200 flex items-center gap-3">
+                                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80"
+                                         onerror="this.src='https://placehold.co/80x80/0369A1/FFFFFF?text=VD'"
+                                         alt="Vikram Deshmukh" class="w-10 h-10 rounded-full object-cover">
+                                    <div>
+                                        <p class="text-xs font-bold text-cosmic-900">Vikram Deshmukh</p>
+                                        <p class="text-[11px] text-slate-500">D2C Entrepreneur, Bengaluru</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Case Study 4 -->
+                        <article class="cs-card bg-ice-50 rounded-3xl overflow-hidden border border-ice-200/80 shadow-soft hover:shadow-card-hover transition-all duration-300 flex flex-col" data-category="personal">
+                            <div class="relative h-52">
+                                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+                                     onerror="this.src='https://placehold.co/700x450/1E40AF/FFFFFF?text=Personal+Momentum'"
+                                     alt="Young founder launching new consulting venture"
+                                     class="w-full h-full object-cover">
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-electric-600 text-white text-xs font-semibold">Personal Consulting</span>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="inline-flex items-center gap-1.5 text-xs font-bold text-electric-600 bg-blue-50 px-3 py-1 rounded-full mb-3">
+                                        <i class="fa-solid fa-rocket"></i> Launched First Venture in 30 Days
+                                    </div>
+                                    <h3 class="font-display font-bold text-xl text-cosmic-900">From Side-Idea to Confident Launch</h3>
+                                    <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                        <strong>Challenge:</strong> Analysis paralysis kept a great service idea stuck on paper for 2 years.<br>
+                                        <strong>Solution:</strong> Personal accountability sessions turned the vision into 5 paying clients in one month.
+                                    </p>
+                                </div>
+                                <div class="mt-5 pt-4 border-t border-ice-200 flex items-center gap-3">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+                                         onerror="this.src='https://placehold.co/80x80/1E40AF/FFFFFF?text=AP'"
+                                         alt="Ananya Joshi" class="w-10 h-10 rounded-full object-cover">
+                                    <div>
+                                        <p class="text-xs font-bold text-cosmic-900">Ananya Joshi</p>
+                                        <p class="text-[11px] text-slate-500">Independent Consultant, Thane</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- CTA Strip -->
+                    <div class="mt-16 text-center bg-ice-50 rounded-3xl p-8 sm:p-10 border border-ice-200">
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-cosmic-900">Ready to Write Your Own Success Story?</h3>
+                        <p class="mt-2 text-slate-600 max-w-xl mx-auto">Book a quick discovery session with Mr. Ajinkya D Tambe and see what Speed Consulting can unlock for you.</p>
+                        <div class="mt-6 flex flex-wrap justify-center gap-4">
+                            <button onclick="openBookingModal()" class="px-7 py-3.5 rounded-full bg-electric-600 hover:bg-cosmic-900 text-white font-semibold shadow-glow-blue transition-all">
+                                <i class="fa-regular fa-calendar-check mr-2"></i> Book Your Session
+                            </button>
+                            <a href="https://wa.me/919284665067?text=Hi%20Mr.%20Ajinkya%2C%20I%20read%20the%20case%20studies%20on%20AI%20Space%20X%20and%20want%20to%20discuss%20my%20goals!" target="_blank" rel="noopener noreferrer"
+                               class="px-7 py-3.5 rounded-full bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-semibold shadow-glow-green transition-all">
+                                <i class="fa-brands fa-whatsapp mr-2 text-lg"></i> Quick Chat on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PAGE 5: CONTACT / VIRTUAL OFFICE                                    -->
+        <!-- =================================================================== -->
+        <section id="page-contact" class="page-view">
+            <!-- Subpage Header Banner -->
+            <div class="hero-cosmic-bg relative overflow-hidden py-16 sm:py-20">
+                <div class="absolute inset-0 starfield pointer-events-none"></div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-sky-300 text-xs font-semibold tracking-wider uppercase mb-4">Get In Touch</span>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white">
+                        Connect With <span class="font-editorial italic text-sky-300">AI Space X</span>
+                    </h1>
+                    <p class="mt-4 text-blue-100/90 max-w-2xl mx-auto text-base sm:text-lg">
+                        Have a question or ready to accelerate? Reach Mr. Ajinkya D Tambe directly via phone, WhatsApp, email, or our Virtual Office.
+                    </p>
+                </div>
+            </div>
+
+            <div class="py-16 sm:py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                        <!-- Direct Contact Details -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div class="bg-ice-50 rounded-3xl p-7 border border-ice-200/80 shadow-soft">
+                                <div class="flex items-center gap-4 pb-6 border-b border-ice-200">
+                                    <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=180&q=80"
+                                         onerror="this.src='https://placehold.co/120x120/071738/FFFFFF?text=AT'"
+                                         alt="Mr. Ajinkya D Tambe"
+                                         class="w-16 h-16 rounded-2xl object-cover shadow-md">
+                                    <div>
+                                        <p class="text-xs font-bold uppercase tracking-wider text-electric-600">Principal Consultant</p>
+                                        <h2 class="font-display font-bold text-xl text-cosmic-900">Mr. Ajinkya D Tambe</h2>
+                                        <p class="text-xs text-slate-500">AI Space X — Speed Consulting</p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 space-y-5">
+                                    <a href="tel:+919284665067" class="flex items-start gap-4 group">
+                                        <div class="w-11 h-11 rounded-xl bg-white text-electric-600 flex items-center justify-center shadow-sm group-hover:bg-electric-600 group-hover:text-white transition-colors flex-shrink-0">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-500 uppercase">Mobile / Direct Line</p>
+                                            <p class="font-bold text-cosmic-900 group-hover:text-electric-600 transition-colors">+91 92846 65067</p>
+                                        </div>
+                                    </a>
+
+                                    <a href="mailto:deliverable@aispacex.com" class="flex items-start gap-4 group">
+                                        <div class="w-11 h-11 rounded-xl bg-white text-electric-600 flex items-center justify-center shadow-sm group-hover:bg-electric-600 group-hover:text-white transition-colors flex-shrink-0">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-500 uppercase">Email Address</p>
+                                            <p class="font-bold text-cosmic-900 group-hover:text-electric-600 transition-colors break-all">deliverable@aispacex.com</p>
+                                        </div>
+                                    </a>
+
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-11 h-11 rounded-xl bg-white text-electric-600 flex items-center justify-center shadow-sm flex-shrink-0">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-500 uppercase">Office Location</p>
+                                            <p class="font-bold text-cosmic-900">Virtual Office</p>
+                                            <p class="text-xs text-slate-500 mt-0.5">Online Consultations Worldwide (Zoom / Google Meet / WhatsApp)</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-7 pt-6 border-t border-ice-200 flex flex-col gap-3">
+                                    <a href="https://wa.me/919284665067?text=Hello%20Mr.%20Ajinkya%2C%20I%20would%20like%20to%20connect%20for%20a%20quick%20chat!"
+                                       target="_blank" rel="noopener noreferrer"
+                                       class="w-full py-3.5 px-5 rounded-full bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-semibold flex items-center justify-center gap-2.5 shadow-glow-green transition-all">
+                                        <i class="fa-brands fa-whatsapp text-xl"></i> Start Instant WhatsApp Chat
+                                    </a>
+                                    <button onclick="openBookingModal()"
+                                            class="w-full py-3.5 px-5 rounded-full bg-cosmic-900 hover:bg-electric-600 text-white font-semibold flex items-center justify-center gap-2.5 transition-all">
+                                        <i class="fa-regular fa-calendar-check"></i> Book Appointment Slot
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Message Form -->
+                        <div class="lg:col-span-7">
+                            <div class="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200/80 shadow-soft">
+                                <h2 class="font-display font-bold text-2xl text-cosmic-900">Send a Direct Inquiry</h2>
+                                <p class="mt-1.5 text-sm text-slate-600">Tell us briefly about your goal and we’ll reply with speed and clarity.</p>
+
+                                <form id="contactForm" onsubmit="handleContactSubmit(event)" class="mt-6 space-y-5">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5" for="contactName">Your Name *</label>
+                                            <input id="contactName" type="text" required placeholder="e.g., Rohan Sharma"
+                                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-electric-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5" for="contactPhone">Phone / WhatsApp *</label>
+                                            <input id="contactPhone" type="tel" required placeholder="+91 98XXX XXXXX"
+                                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-electric-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5" for="contactEmail">Email Address</label>
+                                            <input id="contactEmail" type="email" placeholder="you@example.com"
+                                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-electric-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5" for="contactService">Interested Service</label>
+                                            <select id="contactService"
+                                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-electric-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm bg-white">
+                                                <option value="Speed Business Consulting">Speed Business Consulting</option>
+                                                <option value="Speed Personal Consulting">Speed Personal Consulting</option>
+                                                <option value="Both Business & Personal">Both Business &amp; Personal</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5" for="contactMessage">How can we help you grow faster? *</label>
+                                        <textarea id="contactMessage" rows="4" required placeholder="Share a quick summary of your business or personal goal..."
+                                                  class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-electric-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm resize-none"></textarea>
+                                    </div>
+
+                                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                                        <button type="submit"
+                                                class="px-8 py-3.5 rounded-full bg-gradient-to-r from-electric-600 to-electric-500 hover:from-cosmic-800 hover:to-electric-600 text-white font-semibold shadow-glow-blue transition-all inline-flex items-center justify-center gap-2">
+                                            <i class="fa-regular fa-paper-plane"></i> Send Message
+                                        </button>
+                                        <button type="button" onclick="sendContactViaWhatsApp()"
+                                                class="px-6 py-3.5 rounded-full bg-green-50 text-whatsapp-600 hover:bg-whatsapp-500 hover:text-white font-semibold transition-all inline-flex items-center justify-center gap-2 text-sm">
+                                            <i class="fa-brands fa-whatsapp text-lg"></i> Send Directly via WhatsApp
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER (Matching Reference Dark Cosmic Layout) ==================== -->
+    <footer class="bg-cosmic-950 text-slate-300 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-10 border-b border-white/10">
+                <!-- Footer Brand -->
+                <a href="#home" onclick="navigateTo('home', event)" class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 p-1.5 flex items-center justify-center">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 52L29 12H36L52 52H42.5L39 43H25L21.5 52H12Z" fill="#38BDF8"/>
+                            <path d="M27.8 35.5H36.2L32 23.5L27.8 35.5Z" fill="#040C1E"/>
+                            <path d="M7 42C16 25 38 15 58 17C46 21 28 32 14 48C10 47 7.5 45 7 42Z" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl text-white block leading-none">AI Space X</span>
+                        <span class="text-[11px] text-sky-300/90 tracking-wider uppercase">Consult. Accelerate. Grow.</span>
+                    </div>
+                </a>
+
+                <!-- Contact Strip (Email, Phone, Virtual Office) -->
+                <div class="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm">
+                    <a href="mailto:deliverable@aispacex.com" class="inline-flex items-center gap-2 hover:text-sky-300 transition-colors">
+                        <i class="fa-solid fa-envelope text-sky-400"></i>
+                        <span>deliverable@aispacex.com</span>
+                    </a>
+                    <a href="tel:+919284665067" class="inline-flex items-center gap-2 hover:text-sky-300 transition-colors">
+                        <i class="fa-solid fa-phone text-sky-400"></i>
+                        <span>+919284665067</span>
+                    </a>
+                    <span class="inline-flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-sky-400"></i>
+                        <span>Virtual Office.</span>
+                    </span>
+                </div>
+
+                <!-- Social Icons -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/919284665067" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                       class="w-9 h-9 rounded-lg bg-white/10 hover:bg-whatsapp-500 text-white flex items-center justify-center transition-colors">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="#contact" onclick="navigateTo('contact', event)" aria-label="LinkedIn"
+                       class="w-9 h-9 rounded-lg bg-white/10 hover:bg-electric-500 text-white flex items-center justify-center transition-colors">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a href="#contact" onclick="navigateTo('contact', event)" aria-label="YouTube"
+                       class="w-9 h-9 rounded-lg bg-white/10 hover:bg-red-600 text-white flex items-center justify-center transition-colors">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="#contact" onclick="navigateTo('contact', event)" aria-label="X"
+                       class="w-9 h-9 rounded-lg bg-white/10 hover:bg-sky-500 text-white flex items-center justify-center transition-colors">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                    <a href="#home" onclick="navigateTo('home', event)" class="hover:text-white transition-colors">Home</a>
+                    <span class="text-slate-700">|</span>
+                    <a href="#about" onclick="navigateTo('about', event)" class="hover:text-white transition-colors">About Us</a>
+                    <span class="text-slate-700">|</span>
+                    <a href="#services" onclick="navigateTo('services', event)" class="hover:text-white transition-colors">Services</a>
+                    <span class="text-slate-700">|</span>
+                    <a href="#case-studies" onclick="navigateTo('case-studies', event)" class="hover:text-white transition-colors">Case Studies</a>
+                    <span class="text-slate-700">|</span>
+                    <a href="#contact" onclick="navigateTo('contact', event)" class="hover:text-white transition-colors">Contact</a>
+                </div>
+                <p>© 2026 AI Space X • Mr. Ajinkya D Tambe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP QUICK-CHAT BUTTON ==================== -->
+    <a href="https://wa.me/919284665067?text=Hello%20Mr.%20Ajinkya%2C%20I%20would%20like%20a%20quick%20chat%20regarding%20AI%20Space%20X%20Consulting."
+       target="_blank" rel="noopener noreferrer"
+       class="wa-pulse fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-whatsapp-600 to-whatsapp-500 text-white font-semibold shadow-2xl hover:scale-105 transition-transform duration-300"
+       aria-label="Quick Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-sm">Quick Chat</span>
+    </a>
+
+    <!-- ==================== INTERACTIVE APPOINTMENT BOOKING MODAL ==================== -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cosmic-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+        <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200 animate-[pageFadeIn_0.3s_ease_forwards] max-h-[92vh] overflow-y-auto">
+            <!-- Modal Header -->
+            <div class="hero-cosmic-bg px-6 py-5 flex items-center justify-between">
+                <div>
+                    <p class="text-sky-300 text-xs font-semibold uppercase tracking-wider">Virtual Office Appointment</p>
+                    <h3 id="bookingModalTitle" class="font-display font-bold text-xl text-white mt-0.5">Book Your Speed Consultation</h3>
+                </div>
+                <button onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Booking Form View -->
+            <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5" for="bookService">Select Consulting Track *</label>
+                    <select id="bookService" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-electric-500 focus:ring-2 focus:ring-blue-100 outline-none text-sm bg-white font-medium text-cosmic-900">
+                        <option value="Speed Business Consulting">Speed Business Consulting</option>
+                        <option value="Speed Personal Consulting">Speed Personal Consulting</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5" for="bookDate">Preferred Date *</label>
+                        <input id="bookDate" type="date" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-electric-500 focus:ring-2 focus:ring-blue-100 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5" for="bookTime">Preferred Time Slot *</label>
+                        <select id="bookTime" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-electric-500 focus:ring-2 focus:ring-blue-100 outline-none text-sm bg-white">
+                            <option value="10:00 AM IST">10:00 AM IST</option>
+                            <option value="12:00 PM IST">12:00 PM IST</option>
+                            <option value="03:00 PM IST">03:00 PM IST</option>
+                            <option value="05:30 PM IST">05:30 PM IST</option>
+                            <option value="07:30 PM IST">07:30 PM IST</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5" for="bookName">Full Name *</label>
+                        <input id="bookName" type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-electric-500 focus:ring-2 focus:ring-blue-100 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5" for="bookPhone">WhatsApp / Phone *</label>
+                        <input id="bookPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-electric-500 focus:ring-2 focus:ring-blue-100 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1.5" for="bookGoal">Primary Goal (Optional)</label>
+                    <input id="bookGoal" type="text" placeholder="e.g., Scale my business / Career clarity" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-electric-500 focus:ring-2 focus:ring-blue-100 outline-none text-sm">
+                </div>
+
+                <div class="pt-2 flex flex-col gap-2.5">
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-electric-600 to-electric-500 hover:from-cosmic-800 hover:to-electric-600 text-white font-semibold shadow-glow-blue transition-all flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-calendar-check"></i> Confirm Appointment Request
+                    </button>
+                    <p class="text-[11px] text-center text-slate-500">
+                        Consultation with <strong>Mr. Ajinkya D Tambe</strong> • Virtual Office (+91 92846 65067)
+                    </p>
+                </div>
+            </form>
+
+            <!-- Booking Confirmation View -->
+            <div id="bookingSuccess" class="hidden p-7 text-center space-y-4">
+                <div class="w-16 h-16 rounded-full bg-green-100 text-whatsapp-600 flex items-center justify-center text-3xl mx-auto">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h4 class="font-display font-bold text-2xl text-cosmic-900">Appointment Request Ready!</h4>
+                <p id="bookingSummaryText" class="text-sm text-slate-600 leading-relaxed"></p>
+                <div class="pt-2 flex flex-col gap-3">
+                    <a id="confirmWhatsAppLink" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3.5 rounded-full bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-semibold shadow-glow-green flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Send Confirmation on WhatsApp
+                    </a>
+                    <button onclick="closeBookingModal()" class="w-full py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM TOAST NOTIFICATION ==================== -->
+    <div id="toastNotification" class="fixed top-24 right-4 z-50 hidden max-w-sm bg-cosmic-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-sky-400/30 flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-whatsapp-500 text-lg"></i>
+        <p id="toastMessage" class="text-sm font-medium"></p>
+    </div>
+
+    <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+    <script>
+        // =========================================================================
+        // 1. MULTI-PAGE SPA ROUTING (Home, About Us, Services, Case Studies, Contact)
+        // =========================================================================
+        const validPages = ['home', 'about', 'services', 'case-studies', 'contact'];
+
+        function navigateTo(pageId, event) {
+            if (event) event.preventDefault();
+            if (!validPages.includes(pageId)) pageId = 'home';
+
+            try {
+                // Switch active page section
+                document.querySelectorAll('.page-view').forEach(section => {
+                    section.classList.remove('active');
+                });
+                const targetSection = document.getElementById(`page-${pageId}`);
+                if (targetSection) targetSection.classList.add('active');
+
+                // Update Desktop Nav active states
+                document.querySelectorAll('[data-nav]').forEach(link => {
+                    const isCurrent = link.getAttribute('data-nav') === pageId;
+                    link.classList.toggle('active-link', isCurrent);
+                    link.classList.toggle('text-cosmic-900', isCurrent);
+                    link.classList.toggle('text-slate-600', !isCurrent);
+                });
+
+                // Update Mobile Nav active states
+                document.querySelectorAll('[data-nav-mobile]').forEach(link => {
+                    const isCurrent = link.getAttribute('data-nav-mobile') === pageId;
+                    link.classList.toggle('text-electric-600', isCurrent);
+                    link.classList.toggle('bg-ice-50', isCurrent);
+                    link.classList.toggle('text-slate-700', !isCurrent);
+                });
+
+                // Sync URL hash without jarring jump
+                if (window.location.hash !== `#${pageId}`) {
+                    history.pushState(null, '', `#${pageId}`);
+                }
+
+                // Scroll smoothly to top of viewport
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                // Re-trigger scroll reveal observer for newly displayed page
+                setTimeout(observeRevealElements, 80);
+            } catch (err) {
+                console.error('Navigation error:', err);
+            }
+        }
+
+        // Handle Browser Back / Forward hash navigation
+        window.addEventListener('hashchange', () => {
+            const hashPage = window.location.hash.replace('#', '') || 'home';
+            if (validPages.includes(hashPage)) {
+                navigateTo(hashPage);
+            }
+        });
+
+        // =========================================================================
+        // 2. MOBILE MENU TOGGLE
+        // =========================================================================
+        function toggleMobileMenu(forceState) {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('mobileMenuIcon');
+            const isHidden = menu.classList.contains('hidden');
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+
+            menu.classList.toggle('hidden', !shouldOpen);
+            icon.className = shouldOpen ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
+        }
+
+        // =========================================================================
+        // 3. APPOINTMENT BOOKING MODAL & WHATSAPP INTEGRATION
+        // =========================================================================
+        function openBookingModal(preselectedService) {
+            const modal = document.getElementById('bookingModal');
+            const form = document.getElementById('bookingForm');
+            const success = document.getElementById('bookingSuccess');
+            const serviceSelect = document.getElementById('bookService');
+            const dateInput = document.getElementById('bookDate');
+
+            // Reset modal to form view
+            form.classList.remove('hidden');
+            success.classList.add('hidden');
+
+            // Pre-select service if triggered from a specific service button
+            if (preselectedService) {
+                serviceSelect.value = preselectedService;
+            }
+
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+            if (!dateInput.value) dateInput.value = today;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking backdrop
+        document.getElementById('bookingModal').addEventListener('click', (e) => {
+            if (e.target.id === 'bookingModal') closeBookingModal();
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeBookingModal();
+        });
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            try {
+                const service = document.getElementById('bookService').value;
+                const date = document.getElementById('bookDate').value;
+                const time = document.getElementById('bookTime').value;
+                const name = document.getElementById('bookName').value.trim();
+                const phone = document.getElementById('bookPhone').value.trim();
+                const goal = document.getElementById('bookGoal').value.trim() || 'General Growth Consultation';
+
+                // Format confirmation summary
+                const summaryEl = document.getElementById('bookingSummaryText');
+                summaryEl.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>! Your <strong>${escapeHtml(service)}</strong> request for <strong>${escapeHtml(date)}</strong> at <strong>${escapeHtml(time)}</strong> is ready. Tap below to confirm instantly with Mr. Ajinkya D Tambe on WhatsApp.`;
+
+                // Build pre-filled WhatsApp message URL
+                const waText = encodeURIComponent(
+                    `Hello Mr. Ajinkya D Tambe (AI Space X),\n\nI would like to confirm my Appointment:\n• Name: ${name}\n• Phone: ${phone}\n• Service: ${service}\n• Preferred Date: ${date}\n• Preferred Time: ${time}\n• Goal: ${goal}\n\nLooking forward to our Virtual Office session!`
+                );
+                document.getElementById('confirmWhatsAppLink').href = `https://wa.me/919284665067?text=${waText}`;
+
+                // Swap to success panel
+                document.getElementById('bookingForm').classList.add('hidden');
+                document.getElementById('bookingSuccess').classList.remove('hidden');
+                showToast('Appointment details prepared! Confirm via WhatsApp.');
+            } catch (err) {
+                console.error('Booking submission error:', err);
+                showToast('Something went wrong. Please try WhatsApp directly.');
+            }
+        }
+
+        // =========================================================================
+        // 4. CONTACT FORM HANDLERS
+        // =========================================================================
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            showToast(`Thank you, ${name}! Your inquiry has been received by AI Space X.`);
+            document.getElementById('contactForm').reset();
+        }
+
+        function sendContactViaWhatsApp() {
+            const name = document.getElementById('contactName').value.trim() || 'Visitor';
+            const service = document.getElementById('contactService').value;
+            const message = document.getElementById('contactMessage').value.trim() || 'I would like to discuss Speed Consulting.';
+            const waText = encodeURIComponent(
+                `Hello Mr. Ajinkya D Tambe (AI Space X),\n\nName: ${name}\nInterested in: ${service}\nMessage: ${message}`
+            );
+            window.open(`https://wa.me/919284665067?text=${waText}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // =========================================================================
+        // 5. CASE STUDIES FILTER & FAQ ACCORDION
+        // =========================================================================
+        function filterCaseStudies(category, clickedBtn) {
+            // Update active pill styling
+            document.querySelectorAll('.cs-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-cosmic-900', 'text-white', 'shadow-md');
+                btn.classList.add('bg-ice-50', 'text-slate-700');
+            });
+            clickedBtn.classList.remove('bg-ice-50', 'text-slate-700');
+            clickedBtn.classList.add('bg-cosmic-900', 'text-white', 'shadow-md');
+
+            // Filter cards smoothly
+            document.querySelectorAll('.cs-card').forEach(card => {
+                const match = category === 'all' || card.getAttribute('data-category') === category;
+                card.style.display = match ? 'flex' : 'none';
+            });
+        }
+
+        function toggleFaq(button) {
+            const item = button.closest('.faq-item');
+            const answer = item.querySelector('.faq-answer');
+            const icon = button.querySelector('i');
+            const isOpen = !answer.classList.contains('hidden');
+
+            answer.classList.toggle('hidden', isOpen);
+            icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+
+        // =========================================================================
+        // 6. SCROLL REVEAL OBSERVER, HEADER SHADOW & TOAST UTILITY
+        // =========================================================================
+        let revealObserver;
+
+        function observeRevealElements() {
+            if (!('IntersectionObserver' in window)) {
+                document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+                return;
+            }
+            if (revealObserver) revealObserver.disconnect();
+
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.page-view.active .reveal').forEach(el => {
+                revealObserver.observe(el);
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            const text = document.getElementById('toastMessage');
+            text.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4200);
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[m]);
+        }
+
+        // Header shadow enhancement on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 15) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // Initialize on Window Load
+        window.onload = function () {
+            const initialHash = window.location.hash.replace('#', '');
+            if (validPages.includes(initialHash)) {
+                navigateTo(initialHash);
+            } else {
+                observeRevealElements();
+            }
+        };
+    </script>
+</body>
+</html>
